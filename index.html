@@ -97,16 +97,19 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5vw,52px);line-
 .stat{border-top:1px solid var(--gold);padding-top:18px}
 .stat b{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.5vw,52px);display:block;line-height:1}
 .stat span{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-top:8px}
-/* ===== Galería a pantalla completa ===== */
-.slider{position:relative;width:100vw;margin:44px 0 0 calc(50% - 50vw);overflow:hidden;background:var(--noir)}
-.slider-track{display:flex;transition:transform .75s var(--ease)}
-.slide{flex:0 0 100%;position:relative}
-.slide img{width:100%;height:min(74vh,640px);object-fit:cover;cursor:pointer}
-@media(min-width:861px){.slide{flex:0 0 33.3334%}.slide img{height:60vh}}
-.sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.65);background:rgba(18,16,16,.35);backdrop-filter:blur(4px);color:#fff;font-size:18px;cursor:pointer;z-index:3;transition:background .25s}
-.sl-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--noir)}
-.sl-prev{left:14px}.sl-next{right:14px}
-.slider-pos{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--serif);font-size:16px;letter-spacing:3px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7);z-index:3}
+/* ===== Galería mosaico que rota lentamente ===== */
+@keyframes derivaUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes derivaDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.mosaico{position:relative;width:100vw;margin:40px 0 0 calc(50% - 50vw);height:min(92vh,760px);overflow:hidden;background:var(--noir);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 6px}
+.mosaico::before,.mosaico::after{content:"";position:absolute;left:0;right:0;height:70px;z-index:2;pointer-events:none}
+.mosaico::before{top:0;background:linear-gradient(180deg,var(--noir),transparent)}
+.mosaico::after{bottom:0;background:linear-gradient(0deg,var(--noir),transparent)}
+.col{display:flex;flex-direction:column;gap:10px;animation:derivaUp linear infinite;will-change:transform}
+.col-rev{animation-name:derivaDown}
+.col img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;cursor:pointer;flex:0 0 auto}
+.col img:nth-child(odd){transform:rotate(-1.6deg)}
+.col img:nth-child(even){transform:rotate(1.4deg)}
+@media(min-width:861px){.mosaico{height:74vh;padding:0 10px;gap:14px}.col{gap:14px}}
 .link-ig{display:inline-flex;align-items:center;gap:10px;margin-top:34px;color:var(--ink);font-size:13px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:6px}
 .link-ig:hover{color:var(--gold-d)}
 .centrado{text-align:center}
@@ -333,11 +336,11 @@ footer a:hover{color:var(--gold)}
     <p class="idx rv"><b>02</b><span>Mi trabajo</span></p>
     <h2 class="rv">Cada uña, <em style="color:var(--gold-d)">una obra</em></h2>
   </div>
-  <div class="slider rv" id="slider">
-    <div class="slider-track" id="track"></div>
-    <button class="sl-btn sl-prev" id="prev" aria-label="Anterior">←</button>
-    <button class="sl-btn sl-next" id="next" aria-label="Siguiente">→</button>
-    <div class="slider-pos"><span id="pos">01</span> / 12</div>
+  <p class="sub rv" style="margin:6px auto 0;max-width:34ch">Toca una foto para verla en grande</p>
+  <div class="mosaico rv" id="mosaico">
+    <div class="col" data-v="46"></div>
+    <div class="col col-rev" data-v="60"></div>
+    <div class="col" data-v="52"></div>
   </div>
   <div class="wrap">
     <a class="link-ig rv" href="https://www.instagram.com/lillyreyesnails_studio" target="_blank" rel="noopener">Más en Instagram →</a>
@@ -483,43 +486,23 @@ addEventListener("scroll", function(){
   }
 }, {passive:true});
 
-// Galería a pantalla completa: desliza sola, con flechas y gesto táctil
+// Galería mosaico: columnas que derivan lentamente en bucle
 var FOTOS = [];
 for (var i = 1; i <= 12; i++) FOTOS.push("img/galeria-" + i + ".jpg");
-var idx = 0, track = document.getElementById("track");
-FOTOS.forEach(function(src){
-  var fig = document.createElement("figure");
-  fig.className = "slide";
-  fig.innerHTML = '<img src="' + src + '" alt="Trabajo de Lilly Reyes" loading="lazy">';
-  fig.firstChild.addEventListener("click", function(){
-    document.getElementById("lb-img").src = this.src;
-    document.getElementById("lb").style.display = "flex";
+document.querySelectorAll("#mosaico .col").forEach(function(col, c){
+  var propias = FOTOS.filter(function(_, i){ return i % 3 === c; });
+  // duplicadas para que el bucle del -50% sea continuo
+  propias.concat(propias).forEach(function(src){
+    var im = document.createElement("img");
+    im.src = src; im.alt = "Trabajo de Lilly Reyes"; im.loading = "lazy";
+    im.addEventListener("click", function(){
+      document.getElementById("lb-img").src = this.src;
+      document.getElementById("lb").style.display = "flex";
+    });
+    col.appendChild(im);
   });
-  track.appendChild(fig);
+  col.style.animationDuration = col.dataset.v + "s";
 });
-function slidesVisibles(){ return innerWidth >= 861 ? 3 : 1; }
-function mueve(){
-  var paso = 100 / slidesVisibles();
-  var max = FOTOS.length - slidesVisibles();
-  if (idx < 0) idx = max; if (idx > max) idx = 0;
-  track.style.transform = "translateX(-" + (idx * paso) + "%)";
-  document.getElementById("pos").textContent = String(idx + 1).padStart(2, "0");
-}
-document.getElementById("prev").addEventListener("click", function(){ idx--; mueve(); reinicia(); });
-document.getElementById("next").addEventListener("click", function(){ idx++; mueve(); reinicia(); });
-// avance automático
-var auto = setInterval(function(){ idx++; mueve(); }, 3500);
-function reinicia(){ clearInterval(auto); auto = setInterval(function(){ idx++; mueve(); }, 3500); }
-// gesto táctil
-var x0 = null;
-track.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, {passive:true});
-track.addEventListener("touchend", function(e){
-  if (x0 === null) return;
-  var dx = e.changedTouches[0].clientX - x0;
-  if (Math.abs(dx) > 40) { idx += dx < 0 ? 1 : -1; mueve(); reinicia(); }
-  x0 = null;
-}, {passive:true});
-mueve();
 
 // Reveal al hacer scroll
 var io = new IntersectionObserver(function(es){
