@@ -121,6 +121,8 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5vw,52px);line-
 .marco img{border-radius:200px 200px 12px 12px}
 .marco::after{content:"";position:absolute;inset:-14px;border:1px solid var(--gold);border-radius:210px 210px 16px 16px;pointer-events:none;opacity:.6}
 .firma{font-family:var(--script);font-size:46px;color:var(--gold-d);margin-top:22px}
+.marco .sobre-titulo{position:absolute;left:0;right:0;bottom:0;margin:0;padding:120px 24px 30px;text-align:center;color:#fff;font-size:clamp(32px,7vw,46px);background:linear-gradient(180deg,rgba(18,16,16,0),rgba(18,16,16,.78));border-radius:0 0 12px 12px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.nombre-script{display:block;font-family:var(--script);font-size:clamp(44px,10vw,64px);color:var(--gold);line-height:1.1;margin-top:2px}
 .sobre-grid p{color:#45403a;margin-bottom:14px}
 /* ===== Formaciones ===== */
 .form-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:50px}
@@ -350,11 +352,15 @@ footer a:hover{color:var(--gold)}
 <!-- 03 SOBRE MÍ -->
 <section class="light" id="sobre-mi">
   <span class="glow" style="background:#D9C29A;bottom:-100px;left:-140px"></span>
+  <div class="wrap">
+    <p class="idx rv"><b>03</b><span>Sobre mí</span></p>
+  </div>
   <div class="wrap sobre-grid">
-    <div class="marco rv"><img src="img/lilly.jpg" alt="Lilly Reyes" loading="lazy"></div>
+    <div class="marco rv">
+      <img src="img/lilly.jpg" alt="Lilly Reyes" loading="lazy">
+      <h2 class="sobre-titulo">Soy <span class="nombre-script">Lilly Reyes</span></h2>
+    </div>
     <div>
-      <p class="idx rv"><b>03</b><span>Sobre mí</span></p>
-      <h2 class="rv">Soy Lilly Reyes</h2>
       <p class="rv">Tengo 25 años y mi historia en el mundo de las uñas comenzó desde muy joven, casi por casualidad. Nació una idea, me atreví a intentarlo y terminé enamorándome de este mundo.</p>
       <p class="rv">Soy curiosa, organizada y perfeccionista. Amo leer, aprender y descubrir cosas nuevas; creo que siempre hay algo por mejorar y algo nuevo por enseñar. Fuera del estudio, soy amante de los animales y mamá de un pequeño perrito. 🤎</p>
       <p class="rv">Hoy las uñas no son solamente mi profesión: son una pasión que me ha permitido crecer, enseñar y compartir todo lo que he aprendido.</p>
