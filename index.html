@@ -184,6 +184,7 @@ dialog.burbuja::backdrop{background:rgba(18,16,16,.62);backdrop-filter:blur(5px)
 .inversion{margin-top:24px;text-align:center;border-radius:22px;padding:26px 20px;background:var(--carbon);color:var(--cream)}
 .inversion span{font-family:var(--caps);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted-l)}
 .inversion b{display:block;font-family:var(--serif);font-weight:500;font-size:48px;line-height:1.1;margin:6px 0 4px;background:var(--champ);-webkit-background-clip:text;background-clip:text;color:transparent}
+.inversion .dep{font-size:12px;color:var(--muted-l);margin:10px 0 14px}
 .inversion small{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted-l);margin-bottom:18px}
 /* ===== Próximamente ===== */
 .futuro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
@@ -564,7 +565,7 @@ function abrir(c){
     (c.resultado ? "<h4>Resultado esperado</h4><p>" + esc(c.resultado) + "</p>" : "") +
     (c.incluye ? "<h4>¿Qué incluye tu formación?</h4><table class='inc'>" + c.incluye.map(function(r){ return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" : "") +
     "<div class='inversion'><span>Inversión en tu formación</span><b>" + c.precio + " USD</b><small>" + c.dur + " · presencial · 100 % personalizada</small>" +
-    "<a class='btn btn--champ' href='" + WA + msg + "'>Comenzar mi formación</a></div></div>";
+    (PAGOS[c.id] ? "<a class='btn btn--champ' href='" + PAGOS[c.id] + "' target='_blank' rel='noopener'>Pagar depósito $" + (parseInt(c.precio.replace(/\D/g, "")) / 2).toLocaleString("en-US") + "</a><p class='dep'>Depósito del 50 % con tarjeta · pago seguro con Stripe</p><a class='btn btn--line' href='" + WA + msg + "'>Preguntar por WhatsApp</a>" : "<a class='btn btn--champ' href='" + WA + msg + "'>Comenzar mi formación</a>") + "</div></div>";
   dlg.querySelector(".bub-x").onclick = function(){ dlg.close(); };
   dlg.showModal(); dlg.scrollTop = 0;
 }

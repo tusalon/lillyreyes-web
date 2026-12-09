@@ -1,4 +1,14 @@
 // Formaciones de Lilly Reyes — textos de sus PDFs «INFO PÁGINA WEB» y «DIGITAL BUSINESS» (8 dic 2026)
+// Stripe: pega aquí el Payment Link del depósito (50 %) de cada clase; vacío = no se muestra el botón.
+var PAGOS = {
+ rusa: "",       // depósito $225 de $450
+ builder: "",    // depósito $475 de $950
+ tip: "",        // depósito $475 de $950
+ dual: "",       // depósito $550 de $1,100
+ foto: "",       // depósito $125 de $250
+ contenido: "",  // depósito $200 de $400
+ marca: ""       // depósito $250 de $500
+};
 var CURSOS = [
  {
   "id": "rusa",
