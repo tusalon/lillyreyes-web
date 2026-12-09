@@ -235,7 +235,7 @@ var CURSOS = [
   "cat": "Extensiones",
   "nombre": "Manicura Rusa y Extensión con Tip",
   "sub": "Half tip · Builder Gel · Nivelación · Arquitectura",
-  "desc": "Una clase personalizada para profesionales que desean perfeccionar la limpieza de cutículas y elevar la calidad de sus servicios, logrando resultados limpios, precisos y delicados.",
+  "desc": "Una clase diseñada para manicuristas que desean perfeccionar su técnica, conseguir manicuras rusas impecables y realizar extensiones con tip y Builder Gel de una manera fácil, práctica y eficiente.\n\nAprenderás a crear estructuras estéticas, estilizadas y equilibradas, optimizando tus tiempos de trabajo en mesa sin sacrificar la calidad ni los detalles. Descubrirás técnicas que simplifican el proceso de extensión, permitiéndote lograr resultados profesionales, limpios y elegantes con mayor facilidad.",
   "dur": "7 horas",
   "precio": "$950",
   "foto": "img/curso-tip.jpg",

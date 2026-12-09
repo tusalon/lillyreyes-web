@@ -563,7 +563,7 @@ function abrir(c){
   dlg.innerHTML =
     "<button class='bub-x' aria-label='Cerrar'>×</button>" +
     "<div class='bub-top'><img src='" + c.foto + "' alt=''><div class='t'><span>" + c.cat + "</span><h3>" + esc(c.nombre) + "</h3></div></div>" +
-    "<div class='bub-body'><p class='bub-sub'>" + esc(c.sub) + "</p><p>" + esc(c.desc) + "</p>" +
+    "<div class='bub-body'><p class='bub-sub'>" + esc(c.sub) + "</p>" + c.desc.split("\n\n").map(function(t){ return "<p>" + esc(t) + "</p>"; }).join("") +
     "<span class='bub-dur'>Clase 100 % personalizada · " + c.dur + "</span>" +
     "<h4>¿Qué aprenderá la alumna?</h4>" + temario(c.temario) +
     (c.detalle ? "<h4>Detalles de la formación</h4><p>" + esc(c.detalle) + "</p>" : "") +
