@@ -1,5 +1,5 @@
 // Función de Supabase «pago-lilly»: crea el cobro del depósito (50 %) en Stripe al momento.
-// Vive en el proyecto de Book with Roma (uhfpwamazcqdjerwhhkf). La clave va en el secreto STRIPE_SECRET_KEY, nunca aquí.
+// Vive en el proyecto de Book with Roma (uhfpwamazcqdjerwhhkf). La clave va en el secreto STRIPE_KEY_LILLY (Stripe de Lilly), nunca aquí; STRIPE_SECRET_KEY es la de Book With Roma.
 // Los precios están aquí (no en la web) para que nadie pueda cambiarlos desde el navegador.
 // ponytail: duplican los de cursos.js; si cambia un precio, cambiarlo en los dos sitios.
 
@@ -54,7 +54,7 @@ Deno.serve(async (req) => {
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${Deno.env.get("STRIPE_SECRET_KEY")}`,
+      Authorization: `Bearer ${Deno.env.get("STRIPE_KEY_LILLY")}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: p,
