@@ -280,6 +280,74 @@ footer a:hover{color:var(--gold)}
 .q-txt{position:absolute;left:18px;right:14px;bottom:14px;z-index:2;color:#fff}
 .q-txt b{display:block;font-family:var(--serif);font-weight:500;font-size:20px}
 .q-txt small{color:rgba(244,239,232,.8);font-size:12.5px;letter-spacing:.8px}
+/* ===== Reseñas: las aprobadas y el formulario para dejar una. Sin aprobadas solo se ve la invitación ===== */
+.resenas [hidden]{display:none !important}
+.res-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.res-trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.res-glow{background:#B89262;top:-90px;right:-120px;opacity:.16}
+.resenas h2 em{color:var(--gold)}
+.resenas :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.res-tit-con,.res-con .res-tit-vacio{display:none}
+.res-con .res-tit-con{display:inline}
+.res-resumen{display:flex;align-items:center;gap:22px;margin-top:30px}
+.res-resumen b{font-family:var(--serif);font-weight:500;font-size:clamp(64px,10vw,96px);line-height:1;background:var(--champ);-webkit-background-clip:text;background-clip:text;color:transparent}
+.res-total{display:block;margin-top:10px;font-family:var(--caps);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted-l)}
+.res-estrellas{position:relative;display:inline-flex;align-self:flex-start;line-height:0}
+.res-estrellas span{display:flex}
+.res-estrellas svg{flex:none;width:20px;height:20px}
+.res-e-fondo svg{fill:none;stroke:rgba(217,194,154,.55);stroke-width:1.2;stroke-linejoin:round}
+.res-e-llenas{position:absolute;inset:0 auto 0 0;overflow:hidden}
+.res-e-llenas svg{fill:var(--gold);stroke:var(--gold);stroke-width:1.2;stroke-linejoin:round}
+.res-resumen .res-estrellas svg{width:26px;height:26px}
+.res-lista{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:48px 38px;margin-top:48px}
+@media(max-width:900px){.res-lista{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.res-lista{grid-template-columns:1fr;gap:38px}}
+.res-tarjeta{border-top:1px solid var(--gold);padding-top:22px;display:flex;flex-direction:column;gap:16px}
+.res-texto p{font-family:var(--serif);font-style:italic;font-weight:400;font-size:19px;line-height:1.5;overflow-wrap:anywhere}
+.res-texto p+p{margin-top:8px}
+.res-autor{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
+.res-nombre{font-family:var(--caps);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.res-ig{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-size:14.5px;font-weight:400;letter-spacing:.4px;text-decoration:underline;text-decoration-color:rgba(217,194,154,.5);text-underline-offset:4px;overflow-wrap:anywhere}
+.res-fecha{flex-basis:100%;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted-l)}
+.res-mas{margin-top:40px}
+.res-mas .btn,.res-invita .btn,.res-botones .btn{cursor:pointer;justify-content:center;min-height:50px}
+.res-invita .btn,.res-botones .btn--champ{border:0}
+.res-invita .btn{margin-top:28px}
+.res-con .res-invita{margin-top:60px;padding-top:34px;border-top:1px solid var(--line-l)}
+.res-form,.res-gracias{margin-top:36px;max-width:640px;border:1px solid var(--line-l);border-radius:28px;padding:30px 26px;background:rgba(244,239,232,.03);scroll-margin-top:104px}
+@media(max-width:480px){.res-form,.res-gracias{padding:26px 18px}}
+.res-form fieldset{border:0}
+.res-campo{margin-bottom:22px}
+.res-campo>label,.res-campo>legend{display:block;font-family:var(--caps);font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.res-form input[type=text],.res-form textarea{width:100%;min-height:50px;font:400 16px/1.5 var(--sans);color:var(--cream);background:rgba(244,239,232,.06);border:1px solid var(--line-l);border-radius:16px;padding:12px 16px}
+.res-form textarea{min-height:136px;resize:vertical}
+.res-form ::placeholder{color:rgba(244,239,232,.45)}
+.res-dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:560px){.res-dos{grid-template-columns:1fr;gap:0}}
+.res-elige{display:flex;gap:2px;margin-left:-8px}
+.res-elige label{position:relative;display:grid;place-items:center;width:52px;height:52px;cursor:pointer}
+.res-elige input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.res-elige svg{width:36px;height:36px;fill:none;stroke:rgba(217,194,154,.6);stroke-width:1.2;stroke-linejoin:round;transition:fill .15s,stroke .15s,transform .15s var(--ease)}
+.res-elige label.llena svg{fill:var(--gold);stroke:var(--gold)}
+.res-elige input:focus-visible+svg{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+.res-elige input:active+svg{transform:scale(.92)}
+.res-arroba{position:relative}
+.res-arroba span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted-l);pointer-events:none}
+.res-arroba input[type=text]{padding-left:36px}
+.res-ayuda{margin-top:7px;font-size:13px;color:var(--muted-l)}
+.res-error{margin-top:8px;font-size:14.5px;font-weight:400;color:#F2B1A8}
+.res-form .mal input[type=text],.res-form .mal textarea{border-color:#F2B1A8}
+.res-acepto{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.res-acepto input{flex:none;width:20px;height:20px;accent-color:var(--gold)}
+.res-general{margin-top:16px}
+.res-botones{display:grid;gap:12px;margin-top:22px}
+.res-form .btn[disabled]{opacity:.7;cursor:wait;transform:none}
+.res-nota{margin-top:16px;font-size:13px;color:var(--muted-l)}
+.res-gracias{border-color:var(--gold)}
+.res-gracias b{display:block;font-family:var(--script);font-weight:400;font-size:44px;line-height:1.1;color:var(--gold);margin-bottom:6px}
+.res-gracias p{color:var(--muted-l)}
+.res-gracias:focus{outline:none}
+@media(prefers-reduced-motion:reduce){.res-elige svg{transition:none}}
 /* ===== Reveal ===== */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.on{opacity:1;transform:none}
@@ -449,11 +517,53 @@ footer a:hover{color:var(--gold)}
 
 <dialog class="burbuja" id="burbuja" aria-label="Información de la clase"></dialog>
 
-<!-- 05 PRÓXIMAMENTE -->
+<!-- 05 RESEÑAS: resenas.js pinta las aprobadas que devuelve la función «resenas»; las nuevas quedan pendientes hasta aprobarlas -->
+<section class="dark resenas" id="resenas" aria-labelledby="t-resenas" data-resenas data-api="https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/resenas" data-sitio="lillyreyes">
+  <span class="glow res-glow"></span>
+  <div class="wrap">
+    <p class="idx rv"><b>05</b><span>Reseñas</span></p>
+    <h2 class="rv" id="t-resenas"><span class="res-tit-vacio">Tu experiencia, <em>en tus palabras</em></span><span class="res-tit-con">Lo que dicen <em>mis alumnas y clientas</em></span></h2>
+    <div class="res-resumen" data-res="resumen" hidden><b data-res="media"></b><div><span data-res="media-estrellas"></span><span class="res-total" data-res="total"></span></div></div>
+    <ul class="res-lista" data-res="lista" data-visibles="6" hidden></ul>
+    <p class="res-mas"><button class="btn btn--line" type="button" data-res="mas" hidden>Ver más reseñas</button></p>
+    <div class="res-invita rv">
+      <p class="sub" data-res="invita-texto" data-con="¿Te formaste conmigo o pasaste por el estudio? Deja también la tuya.">Aún no hay reseñas publicadas. Si te formaste conmigo o pasaste por el estudio, la primera puede ser la tuya.</p>
+      <button class="btn btn--champ" type="button" data-res="abrir" aria-expanded="false" aria-controls="res-form" hidden>Dejar mi reseña</button>
+      <noscript><p class="res-nota">Para dejar tu reseña necesitas activar JavaScript, o puedes escribirme por WhatsApp.</p></noscript>
+    </div>
+    <form class="res-form" id="res-form" data-res="form" novalidate hidden>
+      <fieldset class="res-campo" data-campo="estrellas"><legend>Tu valoración</legend>
+        <div class="res-elige"><label><input type="radio" name="estrellas" value="1" aria-describedby="e-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><span class="res-sr">1 estrella</span></label><label><input type="radio" name="estrellas" value="2" aria-describedby="e-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><span class="res-sr">2 estrellas</span></label><label><input type="radio" name="estrellas" value="3" aria-describedby="e-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><span class="res-sr">3 estrellas</span></label><label><input type="radio" name="estrellas" value="4" aria-describedby="e-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><span class="res-sr">4 estrellas</span></label><label><input type="radio" name="estrellas" value="5" aria-describedby="e-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><span class="res-sr">5 estrellas</span></label></div>
+        <p class="res-error" id="e-estrellas" hidden></p></fieldset>
+      <div class="res-campo" data-campo="texto"><label for="res-texto">Tu reseña</label>
+        <textarea id="res-texto" name="texto" rows="5" maxlength="600" aria-describedby="a-texto e-texto"></textarea>
+        <p class="res-ayuda" id="a-texto"><span data-res="cuenta">0</span> / 600</p>
+        <p class="res-error" id="e-texto" hidden></p></div>
+      <div class="res-dos">
+        <div class="res-campo" data-campo="nombre"><label for="res-nombre">Tu nombre</label>
+          <input type="text" id="res-nombre" name="nombre" autocomplete="name" maxlength="60" aria-describedby="e-nombre">
+          <p class="res-error" id="e-nombre" hidden></p></div>
+        <div class="res-campo" data-campo="instagram"><label for="res-instagram">Tu Instagram</label>
+          <div class="res-arroba"><span aria-hidden="true">@</span><input type="text" id="res-instagram" name="instagram" maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="tunombre" aria-describedby="a-instagram e-instagram"></div>
+          <p class="res-ayuda" id="a-instagram">Tu reseña enlazará a tu perfil.</p>
+          <p class="res-error" id="e-instagram" hidden></p></div>
+      </div>
+      <div class="res-trampa" aria-hidden="true"><label for="res-web">Sitio web (déjalo vacío)</label><input type="text" id="res-web" name="web" tabindex="-1" autocomplete="off"></div>
+      <label class="res-acepto" data-campo="acepta"><input type="checkbox" name="acepta" aria-describedby="e-acepta"> <span>Acepto que mi nombre, mi Instagram y mi reseña se publiquen en esta web.</span></label>
+      <p class="res-error" id="e-acepta" hidden></p>
+      <p class="res-error res-general" data-res="general" role="alert" hidden></p>
+      <div class="res-botones"><button class="btn btn--champ" type="submit">Enviar reseña</button><button class="btn btn--line" type="button" data-res="cancelar">Cancelar</button></div>
+      <p class="res-nota">Leo cada reseña antes de publicarla. Si después quieres cambiarla o borrarla, escríbeme por WhatsApp.</p>
+    </form>
+    <div class="res-gracias" data-res="gracias" role="status" hidden><b>¡Gracias!</b><p>Recibí tu reseña. La publicaré aquí en cuanto la lea.</p></div>
+  </div>
+</section>
+
+<!-- 06 PRÓXIMAMENTE -->
 <section class="cream">
   <div class="wrap futuro-grid">
     <div>
-      <p class="idx rv"><b>05</b><span>Lo que viene</span></p>
+      <p class="idx rv"><b>06</b><span>Lo que viene</span></p>
       <span class="pill rv">Próximamente · 2027</span>
       <div class="futuro-item rv"><h3>Academia online</h3><p>Programas para aprender y perfeccionar técnicas desde cualquier lugar.</p></div>
       <div class="futuro-item rv"><h3>Formaciones grupales</h3><p>Espacios de aprendizaje y crecimiento compartido con otras profesionales.</p></div>
@@ -463,12 +573,12 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<!-- 06 CONTACTO -->
+<!-- 07 CONTACTO -->
 <section class="light" id="contacto">
   <svg class="curva" style="bottom:20px;left:0;width:240px;height:240px;transform:scaleX(-1)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M98 0C70 10 56 26 68 46C80 66 104 72 100 100"/></svg>
   <div class="wrap cont-grid">
     <div>
-      <p class="idx rv"><b>06</b><span>El estudio</span></p>
+      <p class="idx rv"><b>07</b><span>El estudio</span></p>
       <h2 class="rv">Te espero para que <em style="color:var(--gold-d)">vivas tu experiencia</em></h2>
       <p class="hero-script rv" style="margin:0 0 18px;color:var(--gold-d)">Pembroke Pines, FL</p>
       <div class="dato rv"><b>Dirección</b>10350 Pines Blvd, Suite 107 · Pembroke Pines, FL</div>
@@ -507,6 +617,7 @@ footer a:hover{color:var(--gold)}
 <div id="lb" onclick="this.style.display='none'"><img id="lb-img" alt="Foto ampliada"></div>
 
 <script src="cursos.js"></script>
+<script src="resenas.js" defer></script>
 <script>
 // Nav sólido al hacer scroll + parallax de burbujas
 var nav = document.getElementById("nav");
