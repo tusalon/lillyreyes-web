@@ -7,19 +7,25 @@
 <meta name="theme-color" content="#121010">
 <title>Mi agenda · Lilly Reyes</title>
 <link rel="icon" href="img/logo.jpg">
+<!-- Para instalarla como app en el teléfono -->
+<link rel="manifest" href="agenda.webmanifest">
+<link rel="apple-touch-icon" href="img/agenda-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi agenda">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Italiana&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Mismos colores, letras y formas que index.html */
 :root{
   --noir:#121010;--carbon:#1B1816;--paper:#FBF8F4;--cream:#F4EFE8;--bone:#EAE3D8;--ink:#1C1915;--muted:rgba(28,25,21,.76);
-  --gold:#D9C29A;--gold-d:#9E7E4E;--gold-t:#6B5030;--arena:#F3ECDF;--arena-2:#E5D9C3;
+  --gold:#D9C29A;--gold-d:#9E7E4E;--gold-t:#6B5030;--arena:#F4EEE3;--arena-2:#E8DDCA;
   --champ:linear-gradient(100deg,#F4E6CB 0%,#DCC096 45%,#B89262 100%);
   --muted-l:rgba(244,239,232,.7);--line-d:rgba(28,25,21,.2);
   --serif:"Playfair Display",Georgia,serif;--script:"Great Vibes",cursive;--caps:"Italiana",Georgia,serif;--sans:"Raleway",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:400 16px/1.6 var(--sans);background:var(--arena) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .25 0 0 0 0 .11 0.7 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");color:var(--ink);min-height:100vh;display:flex;flex-direction:column;font-variant-numeric:lining-nums}
+body{font:400 16px/1.6 var(--sans);background:var(--arena);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;font-variant-numeric:lining-nums}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--gold-d);outline-offset:3px}
 .wrap{width:100%;max-width:980px;margin:0 auto;padding:0 22px}
@@ -41,17 +47,18 @@ header img{height:58px;width:auto;display:block}
 header a{display:block}
 
 /* ===== Entrada ===== */
-body.fuera{background:var(--noir);color:var(--cream)}
-body.fuera header,body.fuera footer{display:none}
+body.fuera header,body.fuera footer,body.fuera main{display:none}
+/* Dentro de la app, el logo no sale a la web: esa salida volvería a enseñar la barra del enlace */
+@media (display-mode:standalone){header a[aria-label='Ir a la web']{pointer-events:none}}
 #entrar{margin:auto;width:100%;max-width:380px;padding:46px 26px;text-align:center}
 .arco{position:relative;width:176px;margin:0 auto 30px}
 .arco img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:200px 200px 12px 12px}
-.arco::after{content:"";position:absolute;inset:-12px;border:1px solid var(--gold);border-radius:210px 210px 18px 18px;opacity:.65;pointer-events:none}
+.arco::after{content:"";position:absolute;inset:-12px;border:1px solid var(--gold-d);border-radius:210px 210px 18px 18px;opacity:.7;pointer-events:none}
 #entrar h1{font:500 38px/1.1 var(--serif)}
-#entrar h1 em{color:var(--gold)}
-#entrar .firma{font:400 30px/1.2 var(--script);color:var(--gold);margin:6px 0 24px}
-#entrar label{display:block;font:400 12px var(--caps);letter-spacing:3px;text-transform:uppercase;color:var(--muted-l);margin-bottom:10px}
-#entrar input{text-align:center;background:transparent;color:var(--cream);border:1px solid rgba(217,194,154,.45);border-radius:999px}
+#entrar h1 em{color:var(--gold-t)}
+#entrar .firma{font:400 30px/1.2 var(--script);color:var(--gold-t);margin:6px 0 24px}
+#entrar label{display:block;font:600 11px var(--sans);letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+#entrar input{text-align:center;background:#FFFDF9;border:1px solid var(--gold-d);border-radius:999px}
 #entrar button{width:100%;margin-top:16px;min-height:52px}
 
 /* ===== Portada de la agenda ===== */
@@ -156,7 +163,7 @@ footer a{color:rgba(244,239,232,.8);text-decoration:none;display:inline-block;mi
   <p class="firma">Lilly Reyes</p>
   <label for="clave">Tu clave</label>
   <input id="clave" type="password" autocomplete="current-password" required>
-  <button class="champ" type="submit">Entrar</button>
+  <button class="tinta" type="submit">Entrar</button>
 </form>
 
 <main id="agenda" aria-live="polite"></main>
@@ -185,6 +192,7 @@ function error(t){ $("error").textContent = t || ""; $("error").hidden = !t; }
 
 function dentro(si){
   document.body.classList.toggle("fuera", !si);
+  document.querySelector("meta[name=theme-color]").content = si ? "#121010" : getComputedStyle(document.documentElement).getPropertyValue("--arena").trim();
   $("entrar").hidden = si;
   $("salir").hidden = !si;
 }
@@ -339,7 +347,8 @@ $("agenda").addEventListener("submit", function(e){
   pide({accion:"anotar", fecha:f.dataset.fecha, nombre:f.elements.nombre.value, telefono:f.elements.telefono.value, curso:f.elements.curso.value, nota:f.elements.nota.value})
     .then(function(){ var s = f.querySelector("[type=submit]"); if (s) s.disabled = false; });
 });
-if (clave) { dentro(true); $("agenda").innerHTML = "<p class='cargando'>Abriendo tu agenda…</p>"; pide({accion:"agenda"}); }
+dentro(!!clave);
+if (clave) { $("agenda").innerHTML = "<p class='cargando'>Abriendo tu agenda…</p>"; pide({accion:"agenda"}); }
 </script>
 </body>
 </html>
