@@ -1,0 +1,16 @@
+{
+  "id": "/index.html",
+  "name": "Lilly Reyes Nails & Academy",
+  "short_name": "Lilly Reyes",
+  "lang": "es",
+  "start_url": "index.html",
+  "scope": "index.html",
+  "display": "standalone",
+  "background_color": "#121010",
+  "theme_color": "#121010",
+  "icons": [
+    { "src": "img/web-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/web-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/web-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
