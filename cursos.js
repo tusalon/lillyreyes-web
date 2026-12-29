@@ -1,6 +1,8 @@
 // Formaciones de Lilly Reyes — textos de sus PDFs «INFO PÁGINA WEB» y «DIGITAL BUSINESS» (8 dic 2026)
 // Stripe: función de Supabase que crea el cobro del depósito (50 %). Vacío = botón de WhatsApp.
 var PAGO_API = "https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/pago-lilly";
+// Calendario: función que devuelve las fechas ocupadas. Vacío = sin calendario (el depósito se paga sin elegir fecha).
+var RESERVA_API = PAGO_API;
 var CURSOS = [
  {
   "id": "rusa",

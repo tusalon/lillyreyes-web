@@ -1,68 +1,67 @@
-// Función de Supabase «pago-lilly»: crea el cobro del depósito (50 %) en Stripe al momento.
-// Vive en el proyecto de Book with Roma (uhfpwamazcqdjerwhhkf). La clave va en el secreto STRIPE_KEY_LILLY (Stripe de Lilly), nunca aquí; STRIPE_SECRET_KEY es la de Book With Roma.
-// Los precios están aquí (no en la web) para que nadie pueda cambiarlos desde el navegador.
-// ponytail: duplican los de cursos.js; si cambia un precio, cambiarlo en los dos sitios.
+// Función de Supabase «pago-lilly»: fechas libres, cobro del depósito (50 %) en Stripe y «Mi agenda».
+// Vive en el proyecto de Book with Roma (uhfpwamazcqdjerwhhkf). Verify JWT apagado: la web la llama sin sesión.
+//
+//   GET                                   → { ocupadas: [fechas que no se pueden elegir] }
+//   POST {curso, fecha}                   → aparta la fecha y devuelve el pago de Stripe
+//   POST {accion: "soltar", reserva}      → volvió sin pagar: libera la fecha
+//   POST {accion: "agenda"|"anotar"|"cerrar"|"liberar"} + cabecera x-clave → «Mi agenda» de Lilly
+//
+// Tabla y permisos: agenda.sql. Reglas y lógica: agenda.ts (se prueban con node prueba.ts).
+// Secretos: STRIPE_KEY_LILLY (Stripe de Lilly; STRIPE_SECRET_KEY es la de Book With Roma),
+//   AGENDA_CLAVE_LILLY (la clave de «Mi agenda», 12 caracteres o más). SUPABASE_URL y la clave de servicio los pone Supabase.
+// Ninguna clave va escrita aquí.
+import { manejar, REGLAS, type Db, type Fila, type Stripe } from "./agenda.ts";
 
-const CURSOS: Record<string, [string, number]> = {
-  rusa: ["Manicura Rusa", 450],
-  builder: ["Manicura Rusa y Balance con Builder Gel", 950],
-  tip: ["Manicura Rusa y Extensión con Tip", 950],
-  dual: ["Manicura Rusa y Dual System", 1100],
-  foto: ["Fotografía profesional y edición", 250],
-  contenido: ["Creación de contenido y redes sociales", 400],
-  marca: ["Creación de marca personal desde cero", 500],
+const URL_BASE = Deno.env.get("SUPABASE_URL") ?? "";
+const SERVICIO = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+
+async function rest(ruta: string, init: RequestInit = {}) {
+  const r = await fetch(`${URL_BASE}/rest/v1/${ruta}`, {
+    ...init,
+    headers: { apikey: SERVICIO, Authorization: `Bearer ${SERVICIO}`, "Content-Type": "application/json", Prefer: "return=representation" },
+  });
+  if (!r.ok) throw new Error(`base ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return r.json();
+}
+
+const db: Db = {
+  activas: (desde) => rest(`web_reservas?select=*&estado=neq.liberada&fecha=gte.${desde}&order=fecha`) as Promise<Fila[]>,
+  porId: async (id) => (await rest(`web_reservas?select=*&id=eq.${encodeURIComponent(id)}`))[0] ?? null,
+  apartar: (a) => rest("rpc/lilly_apartar", {
+    method: "POST",
+    body: JSON.stringify({
+      p_tipo: a.tipo, p_fecha: a.fecha, p_curso: a.curso, p_nombre: a.nombre, p_telefono: a.telefono,
+      p_nota: a.nota, p_expira: a.expira, p_tope_mes: REGLAS.topeMes, p_conexion: a.conexion,
+    }),
+  }),
+  cambiar: async (id, cambios) => { await rest(`web_reservas?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(cambios) }); },
 };
-const ORIGENES = ["https://lillyreyes.com", "https://www.lillyreyes.com", "http://localhost:8322"];
+
+async function api(ruta: string, cuerpo?: URLSearchParams) {
+  const r = await fetch(`https://api.stripe.com/v1/${ruta}`, {
+    method: cuerpo ? "POST" : "GET",
+    headers: { Authorization: `Bearer ${Deno.env.get("STRIPE_KEY_LILLY")}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: cuerpo,
+  });
+  const j = await r.json();
+  if (!r.ok) console.error("Stripe:", j.error?.message);
+  return r.ok ? j : null;
+}
+const stripe: Stripe = {
+  crear: (p) => api("checkout/sessions", p),
+  ver: (id) => api(`checkout/sessions/${encodeURIComponent(id)}`),
+  cerrar: async (id) => !!(await api(`checkout/sessions/${encodeURIComponent(id)}/expire`, new URLSearchParams())),
+};
 
 Deno.serve(async (req) => {
-  const origen = req.headers.get("origin") ?? "";
-  const base = ORIGENES.includes(origen) ? origen : ORIGENES[0];
-  const cors = {
-    "Access-Control-Allow-Origin": base,
-    "Access-Control-Allow-Headers": "content-type",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-  };
-  const json = (b: unknown, status = 200) =>
-    new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
-
-  if (req.method === "OPTIONS") return new Response(null, { headers: cors });
-  if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
-
-  let id = "";
-  try { id = (await req.json()).curso; } catch { /* cuerpo inválido */ }
-  const curso = CURSOS[id];
-  if (!curso) return json({ error: "Clase no encontrada" }, 400);
-
-  const [nombre, precio] = curso;
-  const deposito = precio * 50; // 50 % en centavos
-  const p = new URLSearchParams({
-    mode: "payment",
-    locale: "es",
-    customer_creation: "always",
-    "phone_number_collection[enabled]": "true",
-    "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(deposito),
-    "line_items[0][price_data][product_data][name]": `Depósito 50 % · ${nombre}`,
-    "line_items[0][price_data][product_data][description]":
-      `Reserva tu cupo. Total de la formación: $${precio.toLocaleString("en-US")} USD; el resto se paga el día de la clase. Depósito no reembolsable.`,
-    "metadata[curso]": id,
-    success_url: `${base}/?pago=ok#formaciones`,
-    cancel_url: `${base}/#formaciones`,
-  });
-
-  const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${Deno.env.get("STRIPE_KEY_LILLY")}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: p,
-  });
-  const s = await r.json();
-  if (!r.ok) {
-    console.error("Stripe:", s.error?.message);
-    return json({ error: "No se pudo iniciar el pago" }, 502);
+  try {
+    return await manejar(req, { db, stripe, claveAgenda: Deno.env.get("AGENDA_CLAVE_LILLY") ?? "" });
+  } catch (e) {
+    console.error(e);
+    const o = req.headers.get("origin") ?? "";
+    return new Response(JSON.stringify({ error: "Ahora mismo no se puede. Inténtalo de nuevo en un momento." }), {
+      status: 500,
+      headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": /^https:\/\/(www\.)?lillyreyes\.com$/.test(o) ? o : "https://lillyreyes.com" },
+    });
   }
-  return json({ url: s.url });
 });

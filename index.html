@@ -8,7 +8,9 @@
 <meta property="og:title" content="Lilly Reyes Nails &amp; Academy">
 <meta property="og:description" content="Formaciones privadas y 100 % personalizadas en Pembroke Pines, FL.">
 <meta property="og:image" content="https://lillyreyes.com/img/hero.jpg">
+<link rel="canonical" href="https://lillyreyes.com/">
 <link rel="icon" href="img/logo.jpg">
+<script>document.documentElement.className="js"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Italiana&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
@@ -17,7 +19,7 @@
   --noir:#121010;--carbon:#1B1816;--humo:#262220;
   --paper:#FBF8F4;--cream:#F4EFE8;--bone:#EAE3D8;
   --ink:#1C1915;--muted:rgba(28,25,21,.64);
-  --gold:#D9C29A;--gold-d:#9E7E4E;
+  --gold:#D9C29A;--gold-d:#9E7E4E;--gold-t:#86683C;
   --champ:linear-gradient(100deg,#F4E6CB 0%,#DCC096 45%,#B89262 100%);
   --muted-l:rgba(244,239,232,.66);--line-l:rgba(244,239,232,.14);--line-d:rgba(28,25,21,.12);
   --serif:"Playfair Display",Georgia,serif;
@@ -42,12 +44,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:8
 .nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:400}
 .nav-links a:hover{color:var(--gold)}
 .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--sans);font-weight:400;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;padding:15px 26px;border-radius:999px;transition:transform .25s var(--ease),box-shadow .25s,filter .25s}
-.btn:hover{transform:translateY(-2px)}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)}}
 .btn--champ{background:var(--champ);color:#2B2013;box-shadow:0 12px 28px -10px rgba(184,146,98,.55)}
 .btn--champ:hover{filter:brightness(1.05)}
 .btn--line{border:1px solid currentColor;color:#fff;background:transparent}
 .btn--ink{background:var(--noir);color:var(--cream)}
-.nav-cta{padding:10px 20px !important}
+.nav-cta{padding:12px 20px !important}
 @media(max-width:860px){.nav-links a:not(.nav-cta){display:none}}
 /* ===== idx label ===== */
 .idx{display:flex;align-items:center;gap:14px;font-family:var(--caps);font-size:13px;letter-spacing:4px;text-transform:uppercase;margin-bottom:26px}
@@ -75,7 +77,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:8
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,7.2vw,76px);line-height:1.06;max-width:13ch}
 h1 em{color:var(--gold)}
 .hero-script{font-family:var(--script);font-size:clamp(28px,4vw,40px);color:var(--gold);margin:14px 0 4px}
-.hero-foot{position:relative;z-index:4;display:flex;gap:14px;flex-wrap:wrap;padding:26px 0 90px}
+.hero-foot{position:relative;z-index:4;display:flex;gap:14px;flex-wrap:wrap;padding:26px 22px 90px}
 .wave{display:block;position:absolute;bottom:-1px;left:0;width:100%;height:clamp(34px,5.5vw,80px);z-index:5}
 /* ===== Secciones base ===== */
 section{position:relative;padding:96px 0;overflow-x:clip}
@@ -131,15 +133,13 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5vw,52px);line-
 .cat::before,.cat::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(158,126,78,.5))}
 .cat::after{background:linear-gradient(270deg,transparent,rgba(158,126,78,.5))}
 .cursos{max-width:860px;margin:0 auto;list-style:none}
-.curso{display:grid;grid-template-columns:86px 1fr auto auto;gap:6px 26px;align-items:center;padding:24px 4px;border-bottom:1px solid var(--line-d)}
+.curso{display:grid;grid-template-columns:86px 1fr auto auto;gap:6px 26px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line-d)}
 .curso-foto{width:86px;height:86px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold),0 0 0 7px rgba(217,194,154,.22)}
 .curso h3{font-family:var(--serif);font-weight:500;font-size:clamp(19px,3.6vw,24px);line-height:1.25}
 .curso small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
 .precio{font-family:var(--serif);font-size:clamp(28px,5vw,36px);white-space:nowrap;line-height:1}
 .curso .precio{background:linear-gradient(100deg,#C9A66E,#9E7E4E 55%,#7A5D36);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn-info{font:500 13px/1 var(--sans);letter-spacing:1.5px;text-transform:uppercase;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;background:var(--champ);color:#2B2013;box-shadow:0 10px 22px -10px rgba(184,146,98,.7);transition:transform .25s var(--ease)}
-.btn-info:hover{transform:translateY(-2px)}
-@media(max-width:640px){.curso{grid-template-columns:70px 1fr auto;gap:12px 16px}.curso-foto{width:70px;height:70px;grid-row:span 2}.curso>div{grid-column:2/4}.precio{grid-column:2}.btn-info{grid-column:3;padding:12px 18px}}
+@media(max-width:640px){.curso{grid-template-columns:70px 1fr auto;gap:4px 16px}.curso-foto{width:70px;height:70px;grid-row:span 2;align-self:start;margin-top:4px}.curso>div{grid-column:2/4}.precio{grid-column:2}.btn-res{grid-column:3}}
 .db-intro{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:center;max-width:860px;margin:10px auto 6px}
 .db-intro img{border-radius:180px 180px 14px 14px;aspect-ratio:3/4;object-fit:cover;width:100%}
 .db-intro p{font-family:var(--serif);font-size:clamp(20px,3.4vw,26px);line-height:1.35}
@@ -187,9 +187,6 @@ dialog.burbuja::backdrop{background:rgba(18,16,16,.62);backdrop-filter:blur(5px)
 .inversion .dep{font-size:12px;color:var(--muted-l);margin:10px 0 14px}
 .btn-pagar{border:0;cursor:pointer;font-family:var(--sans)}
 .btn-pagar:disabled{opacity:.7;cursor:wait}
-.aviso-pago{position:fixed;left:50%;top:96px;transform:translateX(-50%);z-index:90;width:min(460px,calc(100% - 24px));background:var(--carbon);color:var(--cream);border:1px solid var(--gold);border-radius:20px;padding:20px 48px 20px 22px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);animation:bubIn .5s var(--ease)}
-.aviso-pago b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;color:var(--gold);margin-bottom:4px}
-.aviso-pago button{position:absolute;right:10px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer}
 .inversion small{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted-l);margin-bottom:18px}
 /* ===== Próximamente ===== */
 .futuro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
@@ -214,8 +211,11 @@ footer a{color:rgba(244,239,232,.75);text-decoration:none}
 footer a:hover{color:var(--gold)}
 .foot-logo{font-family:var(--script);font-size:34px;color:var(--cream);margin-bottom:10px}
 /* ===== WhatsApp flotante ===== */
-.wa-flot{position:fixed;right:18px;bottom:18px;z-index:70;background:#25d366;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.wa-flot svg{width:30px;height:30px;fill:#fff}
+.wa-flot{position:fixed;right:14px;bottom:14px;z-index:70;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 13px;border-radius:999px;background:rgba(27,24,22,.92);color:var(--gold);text-decoration:none;font:400 12px/1 var(--sans);letter-spacing:2px;text-transform:uppercase;box-shadow:0 0 0 1px rgba(217,194,154,.55),0 10px 24px -8px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+.wa-flot svg{width:22px;height:22px;fill:currentColor}
+/* Al bajar de la portada se queda solo el icono, para tapar menos */
+nav.solid~.wa-flot{width:46px;padding:0;justify-content:center}
+nav.solid~.wa-flot span{display:none}
 /* ===== Lightbox ===== */
 #lb{display:none;position:fixed;inset:0;background:rgba(18,16,16,.96);z-index:100;align-items:center;justify-content:center;cursor:zoom-out}
 #lb img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:8px}
@@ -224,25 +224,17 @@ footer a:hover{color:var(--gold)}
 @keyframes settle{from{transform:scale(1.12)}to{transform:none}}
 @keyframes lineUp{from{transform:translateY(108%)}to{transform:none}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-@keyframes shimmer{to{background-position:-200% 0}}
 @keyframes gsheen{to{transform:translateX(130%) skewX(-18deg)}}
-@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
-@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85) rotate(0deg)}50%{opacity:1;transform:scale(1.05) rotate(20deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes sealPulse{0%,70%,100%{scale:1}80%{scale:1.1}90%{scale:.98}}
-@keyframes ringPulse{0%{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 0 rgba(217,194,154,.6)}70%,100%{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 11px rgba(217,194,154,0)}}
 @keyframes bounceDown{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(7px);opacity:1}}
 .hero-photo{animation:fadeIn 1.3s ease .1s both}
-.hero-photo img{animation:settle 2.8s var(--ease) .1s both,slowZoom 16s ease-in-out 3s infinite alternate}
-.spark{position:absolute;color:var(--gold);font-size:15px;z-index:3;animation:twinkle 3.4s ease-in-out infinite;pointer-events:none;text-shadow:0 0 12px rgba(217,194,154,.8)}
+.hero-photo img{animation:settle 2.8s var(--ease) .1s both}
 .hero-scroll{display:inline-block;margin-left:10px;animation:bounceDown 1.8s ease-in-out infinite;color:var(--gold);text-decoration:none;font-size:15px}
-.seal{position:absolute;right:5vw;bottom:13vh;width:108px;height:108px;z-index:5;animation:sealPulse 6s ease-in-out infinite}
+.seal{position:absolute;right:5vw;bottom:13vh;width:108px;height:108px;z-index:5}
 .seal svg{width:100%;height:100%;animation:spin 20s linear infinite}
 .seal svg text{font-family:var(--caps);font-size:10.5px;letter-spacing:2.5px;fill:var(--gold);text-transform:uppercase}
 .seal::after{content:"✦";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px}
-@media(max-width:860px){.seal{right:6vw;bottom:19vh;width:92px;height:92px}}
-.wa-flot{animation:ringPulse 2.6s ease-out infinite}
+@media(max-width:860px){.seal{right:5vw;bottom:auto;top:44vh;width:86px;height:86px}}
 .ln{display:block;overflow:hidden}
 .ln>span{display:block;animation:lineUp 1s var(--ease) both;animation-delay:calc(.35s + var(--i)*.14s)}
 .hero-copy .idx{animation:fadeIn 1s ease 1.1s both}
@@ -252,9 +244,7 @@ footer a:hover{color:var(--gold)}
 .hero-foot .btn:first-child{animation-delay:1.5s}
 .gold-line{position:absolute;inset:0;z-index:2;pointer-events:none}
 .gold-line path{fill:none;stroke:var(--gold);stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:.85;stroke-dasharray:1;animation:draw 2.8s var(--ease) .8s both}
-.blob{animation:floatB 7s ease-in-out infinite}
-.blob-2{animation-duration:9s;animation-delay:1.2s}
-.champ-txt{background:var(--champ);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3.5s linear infinite}
+.champ-txt{background:var(--champ);-webkit-background-clip:text;background-clip:text;color:transparent}
 .precio{background:var(--champ);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
 .car-foto{animation:cardIn .6s var(--ease) both}
@@ -267,7 +257,7 @@ footer a:hover{color:var(--gold)}
 .vid::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(217,194,154,.7);pointer-events:none}
 .vid video{width:100%;height:100%;object-fit:cover}
 .vid-tag{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--caps);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);z-index:2}
-@media(prefers-reduced-motion:reduce){.hero-photo,.hero-photo img,.ln>span,.blob,.champ-txt,.car-foto{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-photo,.hero-photo img,.ln>span,.car-foto{animation:none}}
 /* Tarjetas de bienvenida con video y foto */
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media(max-width:720px){.quick{grid-template-columns:1fr 1fr}}
@@ -348,10 +338,66 @@ footer a:hover{color:var(--gold)}
 .res-gracias p{color:var(--muted-l)}
 .res-gracias:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.res-elige svg{transition:none}}
-/* ===== Reveal ===== */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.rv.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* ===== Contraste: el dorado de las letras pequeñas sobre fondo claro pasa de 3,3:1 a 4,5:1 ===== */
+.idx b,.bub-sub,.bub-dur,.tem .t-sub,.inc th,.pill,.dato b{color:var(--gold-t)}
+.bub-dur,.pill{border-color:var(--gold-t)}
+/* ===== Reserva con calendario (reserva.js) ===== */
+.btn-tem,.rsv-volver{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font:400 14px/1 var(--sans);letter-spacing:.4px;color:var(--gold-t);text-decoration:underline;text-decoration-color:rgba(134,104,60,.45);text-underline-offset:4px}
+.btn-res{font:500 13px/1 var(--sans);letter-spacing:1.5px;text-transform:uppercase;border:0;border-radius:999px;min-height:46px;padding:0 24px;cursor:pointer;background:var(--champ);color:#2B2013;box-shadow:0 10px 22px -10px rgba(184,146,98,.7);transition:transform .16s var(--ease)}
+.btn:active,.btn-res:active{transform:scale(.97)}
+.pasos{list-style:none;display:grid;gap:10px;counter-reset:paso}
+.pasos li{counter-increment:paso;display:flex;gap:14px;align-items:baseline;font-size:15.5px;color:#45403a}
+.pasos li::before{content:counter(paso);flex:none;min-width:14px;font-family:var(--serif);font-size:24px;line-height:1;color:var(--gold-t)}
+.prox{display:block;margin-top:8px;font-weight:500;color:var(--ink)}
+.prox[hidden],.rsv-error[hidden]{display:none}
+.rsv{padding:30px 18px 24px}
+@media(min-width:560px){.rsv{padding:38px 44px 32px}}
+.rsv-paso{font-family:var(--caps);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-t)}
+.rsv h3{font-family:var(--serif);font-weight:500;font-size:clamp(25px,6vw,32px);line-height:1.15;margin:6px 48px 6px 0}
+.rsv-meta,.rsv-ayuda{color:var(--muted);font-size:15px}
+.rsv h4{font-family:var(--serif);font-weight:500;font-size:22px;margin:26px 0 4px}
+.cal{margin:18px auto 0;max-width:420px}
+.cal-rango{font-family:var(--caps);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-t);text-align:center;margin-bottom:12px}
+.cal-sem,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-sem span{text-align:center;font-family:var(--caps);font-size:11px;letter-spacing:2px;color:rgba(28,25,21,.5);padding-bottom:6px}
+.cal-sem .si{color:var(--gold-t)}
+.cal-d{position:relative;display:grid;place-items:center;height:48px;padding:0;border:0;border-radius:14px;background:none;font:400 16px/1 var(--sans);color:rgba(28,25,21,.3)}
+.cal-d i{position:absolute;top:5px;left:0;right:0;text-align:center;font:400 8.5px/1 var(--sans);font-style:normal;letter-spacing:1px;text-transform:uppercase}
+.cal-d.libre{cursor:pointer;color:var(--ink);font-weight:500;background:#fff;box-shadow:inset 0 0 0 1px var(--gold-d);transition:transform .16s var(--ease),background-color .16s,box-shadow .16s}
+.cal-d.libre:active{transform:scale(.94)}
+.cal-d.libre:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cal-d.sel{background:var(--champ);color:#2B2013;box-shadow:0 10px 20px -10px rgba(184,146,98,.9)}
+.cal-d.par{background:none;box-shadow:none;outline:1px dashed rgba(134,104,60,.55);outline-offset:-1px;color:var(--muted);font-weight:400}
+.cal-d.ocupado{background:var(--bone);color:rgba(28,25,21,.5);text-decoration:line-through}
+.cal-d.hoy::after{content:"";position:absolute;bottom:7px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold-d)}
+.cal-ley{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+.cal-ley li{display:flex;align-items:center;gap:7px}
+.cal-ley i{flex:none;width:16px;height:16px;border-radius:5px}
+.cal-ley .l1{background:#fff;box-shadow:inset 0 0 0 1px var(--gold-d)}
+.cal-ley .l2{background:var(--bone)}
+.cal-ley .l3{background:var(--champ)}
+.cal-espera{text-align:center;color:var(--muted);padding:34px 10px;font-size:15px}
+.rsv-pago{margin-top:22px}
+.inversion .rsv-fecha{font-size:clamp(26px,6.6vw,34px);margin:8px 0 6px}
+.inversion .rsv-nota{text-transform:none;letter-spacing:.3px;font-size:13.5px;line-height:1.4;min-height:2.8em;margin-bottom:14px}
+.btn-pagar.sin-fecha{opacity:.45;cursor:default;box-shadow:none}
+.rsv-error{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:#F2B1A8}
+.rsv-duda{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--gold);font-size:14.5px;text-decoration:underline;text-decoration-color:rgba(217,194,154,.5);text-underline-offset:4px}
+.rsv-volver{display:flex;margin:14px auto 0}
+.listo{text-align:center;padding-top:58px}
+.listo h3{margin:4px 0 0}
+.listo-script{font-family:var(--script);font-size:46px;line-height:1.1;color:var(--gold-d)}
+.listo-datos{margin:22px 0 16px;text-align:left}
+.listo-datos div{border-top:1px solid var(--line-d);padding:13px 0}
+.listo-datos dt{font-family:var(--caps);font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-t);margin-bottom:3px}
+.listo-datos dd{font-size:16.5px}
+.listo .btn{border:0;cursor:pointer;margin-top:18px;justify-content:center;min-width:200px;min-height:50px}
+@media(prefers-reduced-motion:reduce){.cal-d.libre,.btn-res{transition:none}}
+/* ===== Entrada: textos y precios visibles desde el principio; solo las fotos se abren como una cortina ===== */
+@media screen and (prefers-reduced-motion:no-preference){
+  .js .marco.rv,.js .vid.rv,.js .db-intro.rv img{clip-path:inset(0 -90px 100% -90px);transition:clip-path 1.15s cubic-bezier(.77,0,.175,1)}
+  .js .marco.rv.on,.js .vid.rv.on,.js .db-intro.rv.on img{clip-path:inset(-90px)}
+}
 </style>
 </head>
 <body>
@@ -364,7 +410,7 @@ footer a:hover{color:var(--gold)}
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#formaciones">Formaciones</a>
     <a href="#contacto">Contacto</a>
-    <a class="btn btn--champ nav-cta" href="https://wa.me/13053216122?text=Hola%20Lilly%20%F0%9F%A4%8E%20Quiero%20agendar%20una%20cita">Reservar</a>
+    <a class="btn btn--champ nav-cta" href="#formaciones">Reservar</a>
   </div>
 </div></nav>
 
@@ -379,9 +425,6 @@ footer a:hover{color:var(--gold)}
   </svg>
   <figure class="blob blob-1"><img src="img/galeria-1.jpg" alt="Manicura de Lilly Reyes"></figure>
   <figure class="blob blob-2"><img src="img/estudio.jpg" alt="El estudio en Pembroke Pines"></figure>
-  <span class="spark" style="left:12vw;top:52vh" aria-hidden="true">✦</span>
-  <span class="spark" style="left:38vw;top:12vh;animation-delay:1.1s;font-size:11px" aria-hidden="true">✦</span>
-  <span class="spark" style="right:10vw;top:30vh;animation-delay:2s;font-size:13px" aria-hidden="true">✦</span>
   <div class="seal" aria-hidden="true">
     <svg viewBox="0 0 100 100">
       <defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
@@ -393,8 +436,8 @@ footer a:hover{color:var(--gold)}
     <p class="hero-script">manicurista &amp; educadora</p>
   </div>
   <div class="wrap hero-foot">
-    <a class="btn btn--champ" href="https://wa.me/13053216122?text=Hola%20Lilly%20%F0%9F%A4%8E%20Quiero%20comenzar%20mi%20formaci%C3%B3n">Comenzar mi formación</a>
-    <a class="btn btn--line" href="#formaciones">Formaciones</a>
+    <a class="btn btn--champ" href="#formaciones">Comenzar mi formación</a>
+    <a class="btn btn--line" href="#galeria">Mi trabajo</a>
   </div>
   <svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" style="fill:var(--paper)"><path d="M0 62C200 98 380 100 620 66S1030 4 1220 18s190 38 220 48V100H0Z"/></svg>
 </header>
@@ -403,20 +446,20 @@ footer a:hover{color:var(--gold)}
 <div class="light" style="padding:34px 0 0">
   <div class="wrap">
     <div class="quick">
-      <a class="q-card rv" href="https://wa.me/13053216122?text=Hola%20Lilly%20%F0%9F%A4%8E%20Quiero%20agendar%20una%20cita">
-        <video src="media/estudio-1.mp4" autoplay muted loop playsinline preload="metadata"></video>
-        <span class="q-txt"><b>Reserva</b><small>Tu cita por WhatsApp</small></span>
-      </a>
-      <a class="q-card rv" href="#formaciones" style="transition-delay:.07s">
+      <a class="q-card rv" href="#formaciones">
         <img src="img/educadora.jpg" alt="" loading="lazy">
-        <span class="q-txt"><b>Formaciones</b><small>Clases privadas</small></span>
+        <span class="q-txt"><b>Reserva</b><small>Elige tu clase y tu fecha</small></span>
+      </a>
+      <a class="q-card rv" href="#sobre-mi" style="transition-delay:.07s">
+        <img src="img/lilly.jpg" alt="" loading="lazy">
+        <span class="q-txt"><b>Sobre mí</b><small>Mi historia</small></span>
       </a>
       <a class="q-card rv" href="#galeria" style="transition-delay:.14s">
         <img src="img/galeria-4.jpg" alt="" loading="lazy">
         <span class="q-txt"><b>Mi arte</b><small>Galería de trabajos</small></span>
       </a>
       <a class="q-card rv" href="#contacto" style="transition-delay:.21s">
-        <video src="media/estudio-2.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <img src="img/estudio.jpg" alt="" loading="lazy">
         <span class="q-txt"><b>Contacto</b><small>Pembroke Pines, FL</small></span>
       </a>
     </div>
@@ -490,9 +533,9 @@ footer a:hover{color:var(--gold)}
       <div>
         <p class="idx rv"><b>04</b><span>Opciones de clases</span></p>
         <h2 class="rv">Formaciones privadas, <em style="color:var(--gold-d)">100 % personalizadas</em></h2>
-        <p class="sub rv">Toca «Información» en cada clase para ver el temario completo, lo que incluye y la inversión.</p>
+        <p class="sub rv">Toca «Ver temario» en cada clase para conocer el contenido completo, lo que incluye y la inversión.</p>
       </div>
-      <div class="rv"><a class="btn btn--champ" href="https://wa.me/13053216122?text=Hola%20Lilly%20%F0%9F%A4%8E%20Quiero%20comenzar%20mi%20formaci%C3%B3n">Comenzar mi formación</a></div>
+      <ol class="pasos rv"><li>Elige tu clase</li><li>Elige tu fecha: lunes o martes</li><li>Asegura tu cupo con el depósito del 50 %</li></ol>
     </div>
 
     <p class="cat rv">Uñas naturales</p>
@@ -510,7 +553,7 @@ footer a:hover{color:var(--gold)}
 
     <div class="cupos rv">
       <div><b>4</b><span>cupos al mes</span></div>
-      <p>Asegura el tuyo con un depósito del 50 % (no reembolsable). Pagos: efectivo, Zelle, tarjeta, o en cuotas con Afterpay, Affirm y Klarna (el financiamiento cobra impuestos).</p>
+      <p>Asegura el tuyo con un depósito del 50 % (no reembolsable). Pagos: efectivo, Zelle, tarjeta, o en cuotas con Afterpay, Affirm y Klarna (el financiamiento cobra impuestos).<strong class="prox" data-prox hidden></strong></p>
     </div>
   </div>
 </section>
@@ -587,7 +630,7 @@ footer a:hover{color:var(--gold)}
       <div class="dato rv"><b>Instagram</b><a href="https://www.instagram.com/lillyreyesnails_studio" target="_blank" rel="noopener">@lillyreyesnails_studio</a></div>
       <div class="rv" style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn--ink" href="https://maps.google.com/?q=10350+Pines+Blvd+Suite+107+Pembroke+Pines+FL" target="_blank" rel="noopener">Cómo llegar</a>
-        <a class="btn btn--champ" href="https://wa.me/13053216122?text=Hola%20Lilly%20%F0%9F%A4%8E%20Quiero%20agendar%20una%20cita">Reservar cita</a>
+        <a class="btn btn--champ" href="#formaciones">Reservar mi formación</a>
       </div>
     </div>
     <div class="marco rv"><img src="img/galeria-10.jpg" alt="Trabajo de Lilly Reyes" loading="lazy"></div>
@@ -600,7 +643,7 @@ footer a:hover{color:var(--gold)}
   <div class="wrap">
     <p class="script rv">Cupos limitados</p>
     <h2 class="rv">Reserva tu formación ahora</h2>
-    <a class="btn btn--champ rv" href="https://wa.me/13053216122?text=Hola%20Lilly%20%F0%9F%A4%8E%20Quiero%20agendar%20mi%20clase%20privada">Agendar mi clase privada</a>
+    <a class="btn btn--champ rv" href="#formaciones">Agendar mi clase privada</a>
   </div>
 </section>
 
@@ -610,13 +653,14 @@ footer a:hover{color:var(--gold)}
   <a href="legal.html">Aviso legal y privacidad</a> · Desarrollada por <a href="https://lragencyweb.com" rel="noopener">LR Agency · lragencyweb.com</a>
 </footer>
 
-<a class="wa-flot" href="https://wa.me/13053216122?text=Hola%20Lilly%20%F0%9F%A4%8E%20Quiero%20agendar%20una%20cita" aria-label="WhatsApp">
-  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.6.8 5 2.2 7L4.5 28l6.2-1.6c1.9 1 4 1.6 6.3 1.6 6.6 0 12-5.4 12-12S22.6 3 16 3zm6.6 17c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.4-1.5-5.6-4.9-5.8-5.1-.2-.2-1.4-1.8-1.4-3.5 0-1.7.9-2.5 1.2-2.8.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5.3.7.9 2.3 1 2.5.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.2.9-.1.2-.3 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.3 1.1 2.7 1.3.4.2.7.3.8.5.1.1.1.9-.2 1.7z"/></svg>
+<a class="wa-flot" href="https://wa.me/13053216122?text=Hola%20Lilly%20%F0%9F%A4%8E%20Tengo%20una%20duda" aria-label="¿Dudas? Escríbeme por WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.6.8 5 2.2 7L4.5 28l6.2-1.6c1.9 1 4 1.6 6.3 1.6 6.6 0 12-5.4 12-12S22.6 3 16 3zm6.6 17c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.4-1.5-5.6-4.9-5.8-5.1-.2-.2-1.4-1.8-1.4-3.5 0-1.7.9-2.5 1.2-2.8.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5.3.7.9 2.3 1 2.5.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.2.9-.1.2-.3 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.3 1.1 2.7 1.3.4.2.7.3.8.5.1.1.1.9-.2 1.7z"/></svg><span aria-hidden="true">¿Dudas?</span>
 </a>
 
 <div id="lb" onclick="this.style.display='none'"><img id="lb-img" alt="Foto ampliada"></div>
 
 <script src="cursos.js"></script>
+<script src="reserva.js"></script>
 <script src="resenas.js" defer></script>
 <script>
 // Nav sólido al hacer scroll + parallax de burbujas
@@ -648,7 +692,7 @@ document.querySelectorAll("#mosaico .col").forEach(function(col, c){
   col.style.animationDuration = col.dataset.v + "s";
 });
 
-// Formaciones: filas por categoría + burbuja con la información
+// Formaciones: filas por categoría, ficha con el temario y reserva con calendario (reserva.js)
 var WA = "https://wa.me/13053216122?text=";
 var dlg = document.getElementById("burbuja");
 function esc(t){ return t.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -669,10 +713,35 @@ function temario(bl){
   if (abierto) html += "</div></details>";
   return abierto ? html : "<div class='tem'>" + html + "</div>";
 }
+function cap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
+function deposito(c){ return (parseInt(c.precio.replace(/\D/g, "")) / 2).toLocaleString("en-US"); }
+function duda(c){ return WA + encodeURIComponent("Hola Lilly 🤎 Tengo una duda sobre la formación: " + c.nombre); }
+function muestra(html){
+  dlg.innerHTML = "<button class='bub-x' aria-label='Cerrar'>×</button>" + html;
+  dlg.querySelector(".bub-x").onclick = function(){ dlg.close(); };
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+// Abre el pago del depósito en Stripe. Con fecha, la función la comprueba y la aparta mientras la alumna paga.
+function pagar(c, fecha, bp, error, alOcupada){
+  var antes = bp.textContent;
+  bp.disabled = true; bp.textContent = "Abriendo pago seguro…";
+  if (Reserva.demo) { location.href = "?pago=ok&curso=" + c.id + "&fecha=" + fecha + "#formaciones"; return; }
+  fetch(PAGO_API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(fecha ? {curso:c.id, fecha:fecha, suelta:sessionStorage.getItem("reserva")} : {curso:c.id})})
+    .then(function(r){ return r.json().then(function(j){ return {estado:r.status, url:j.url, reserva:j.reserva, error:j.error}; }); })
+    .then(function(r){
+      if (r.estado === 409 && alOcupada) { bp.textContent = antes; error("Esa fecha se acaba de ocupar. Elige otra, por favor."); alOcupada(); return; }
+      if (r.estado === 429) { bp.disabled = false; bp.textContent = antes; error(r.error); return; }
+      if (!r.url) throw 0;
+      if (r.reserva) sessionStorage.setItem("reserva", r.reserva);
+      location.href = r.url;
+    })
+    .catch(function(){ bp.disabled = false; bp.textContent = antes; error("No se pudo abrir el pago. Inténtalo de nuevo o escríbeme por WhatsApp y te ayudo 🤎"); });
+}
+// Ficha con el temario de la clase
 function abrir(c){
-  var msg = encodeURIComponent("Hola Lilly 🤎 Quiero comenzar mi formación: " + c.nombre);
-  dlg.innerHTML =
-    "<button class='bub-x' aria-label='Cerrar'>×</button>" +
+  var conFecha = PAGO_API && Reserva.activa;
+  muestra(
     "<div class='bub-top'><img src='" + c.foto + "' alt=''><div class='t'><span>" + c.cat + "</span><h3>" + esc(c.nombre) + "</h3></div></div>" +
     "<div class='bub-body'><p class='bub-sub'>" + esc(c.sub) + "</p>" + c.desc.split("\n\n").map(function(t){ return "<p>" + esc(t) + "</p>"; }).join("") +
     "<span class='bub-dur'>Clase 100 % personalizada · " + c.dur + "</span>" +
@@ -681,17 +750,49 @@ function abrir(c){
     (c.resultado ? "<h4>Resultado esperado</h4><p>" + esc(c.resultado) + "</p>" : "") +
     (c.incluye ? "<h4>¿Qué incluye tu formación?</h4><table class='inc'>" + c.incluye.map(function(r){ return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" : "") +
     "<div class='inversion'><span>Inversión en tu formación</span><b>" + c.precio + " USD</b><small>" + c.dur + " · presencial · 100 % personalizada</small>" +
-    (PAGO_API ? "<button class='btn btn--champ btn-pagar' type='button'>Pagar depósito $" + (parseInt(c.precio.replace(/\D/g, "")) / 2).toLocaleString("en-US") + "</button><p class='dep'>Depósito del 50 % con tarjeta, Apple Pay o Google Pay · pago seguro con Stripe</p><a class='btn btn--line' href='" + WA + msg + "'>Preguntar por WhatsApp</a>" : "<a class='btn btn--champ' href='" + WA + msg + "'>Comenzar mi formación</a>") + "</div></div>";
-  dlg.querySelector(".bub-x").onclick = function(){ dlg.close(); };
-  var bp = dlg.querySelector(".btn-pagar");
+    (PAGO_API ? "<button class='btn btn--champ btn-pagar' type='button'>" + (conFecha ? "Elegir fecha y reservar" : "Pagar depósito $" + deposito(c)) + "</button><p class='dep'>Depósito del 50 % ($" + deposito(c) + ") con tarjeta, Apple Pay o Google Pay · pago seguro con Stripe</p><p class='rsv-error' role='alert' hidden></p>" : "") +
+    "<a class='rsv-duda' href='" + duda(c) + "'>¿Tienes una duda? Escríbeme por WhatsApp</a></div></div>");
+  var bp = dlg.querySelector(".btn-pagar"), er = dlg.querySelector(".rsv-error");
   if (bp) bp.onclick = function(){
-    bp.disabled = true; bp.textContent = "Abriendo pago seguro…";
-    fetch(PAGO_API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({curso:c.id})})
-      .then(function(r){ return r.json(); })
-      .then(function(d){ if (!d.url) throw 0; location.href = d.url; })
-      .catch(function(){ alert("No se pudo abrir el pago. Escríbeme por WhatsApp y te ayudo 🤎"); location.href = WA + msg; });
+    if (conFecha) reservar(c);
+    else pagar(c, null, bp, function(t){ er.textContent = t; er.hidden = false; });
   };
-  dlg.showModal(); dlg.scrollTop = 0;
+}
+// Reserva: primero la fecha, después el depósito
+function reservar(c){
+  muestra(
+    "<div class='rsv'><p class='rsv-paso'>Reserva tu formación</p><h3>" + esc(c.nombre) + "</h3>" +
+    "<p class='rsv-meta'>" + c.dur + " · presencial · " + c.precio + " USD</p>" +
+    "<h4>Elige tu fecha</h4><p class='rsv-ayuda'>Atiendo lunes o martes, una alumna por semana. La clase empieza a las " + Reserva.hora + " Se reserva con 2 semanas de aviso y hasta un mes antes.</p>" +
+    "<div class='cal' data-cal></div>" +
+    "<div class='inversion rsv-pago'><span>Tu fecha</span><b class='rsv-fecha' aria-live='polite'></b><small class='rsv-nota'></small>" +
+    "<button class='btn btn--champ btn-pagar' type='button'>Pagar depósito $" + deposito(c) + "</button>" +
+    "<p class='dep'>Depósito del 50 %, no reembolsable · tarjeta, Apple Pay o Google Pay · pago seguro con Stripe</p><p class='rsv-error' role='alert' hidden></p>" +
+    "<a class='rsv-duda' href='" + duda(c) + "'>¿Tienes una duda? Escríbeme por WhatsApp</a></div>" +
+    "<button class='rsv-volver' type='button'>Ver el temario completo</button></div>");
+  var cal = dlg.querySelector("[data-cal]"), bp = dlg.querySelector(".btn-pagar"), fe = dlg.querySelector(".rsv-fecha"),
+      nota = dlg.querySelector(".rsv-nota"), er = dlg.querySelector(".rsv-error"), fecha = null;
+  function error(t){ er.textContent = t; er.hidden = !t; }
+  function sinFecha(){ fecha = null; bp.disabled = false; bp.classList.add("sin-fecha"); bp.setAttribute("aria-disabled", "true"); fe.textContent = "Elige un día"; nota.textContent = "Toca un lunes o un martes disponible"; }
+  function carga(nueva){
+    sinFecha();
+    cal.innerHTML = "<p class='cal-espera'>Consultando fechas…</p>";
+    Reserva.carga(nueva).then(function(ocupadas){
+      if (!Reserva.proxima(ocupadas)) { cal.innerHTML = "<p class='cal-espera'>No quedan fechas libres este mes. Escríbeme por WhatsApp y te aviso cuando se abra la agenda.</p>"; return; }
+      Reserva.calendario(cal, ocupadas, function(f, otro){
+        fecha = f; error("");
+        bp.classList.remove("sin-fecha"); bp.removeAttribute("aria-disabled");
+        fe.textContent = cap(Reserva.texto(f));
+        nota.textContent = "A las " + Reserva.hora + " Esa semana es solo para ti" + (otro ? ": el " + Reserva.texto(otro) + " también se cierra." : ".");
+      });
+    }).catch(function(){ cal.innerHTML = "<p class='cal-espera'>No pude consultar las fechas. Revisa tu conexión e inténtalo de nuevo, o escríbeme por WhatsApp.</p>"; });
+  }
+  bp.onclick = function(){
+    if (!fecha) { error("Elige primero tu fecha en el calendario."); cal.scrollIntoView({block:"center"}); return; }
+    pagar(c, fecha, bp, error, function(){ carga(true); });
+  };
+  dlg.querySelector(".rsv-volver").onclick = function(){ abrir(c); };
+  carga();
 }
 dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
 document.querySelectorAll(".cursos[data-cat]").forEach(function(ul){
@@ -699,20 +800,53 @@ document.querySelectorAll(".cursos[data-cat]").forEach(function(ul){
     var li = document.createElement("li");
     li.className = "curso rv";
     li.innerHTML = "<img class='curso-foto' src='" + c.foto + "' alt='' loading='lazy'>" +
-      "<div><h3>" + esc(c.nombre) + "</h3><small>" + esc(c.sub) + " · " + c.dur + "</small></div>" +
-      "<span class='precio'>" + c.precio + "</span><button class='btn-info' type='button'>Información</button>";
-    li.querySelector(".btn-info").onclick = function(){ abrir(c); };
+      "<div><h3>" + esc(c.nombre) + "</h3><small>" + esc(c.sub) + " · " + c.dur + "</small><button class='btn-tem' type='button'>Ver temario</button></div>" +
+      "<span class='precio'>" + c.precio + "</span><button class='btn-res' type='button'>Reservar</button>";
+    li.querySelector(".btn-tem").onclick = function(){ abrir(c); };
+    li.querySelector(".btn-res").onclick = function(){ if (PAGO_API && Reserva.activa) reservar(c); else abrir(c); };
     ul.appendChild(li);
   });
 });
 
-// Aviso al volver de un pago completado
-if (/[?&]pago=ok/.test(location.search)) {
-  var av = document.createElement("div");
-  av.className = "aviso-pago";
-  av.innerHTML = "<b>¡Pago recibido! 🤎</b>Tu cupo está reservado. Te escribiré por WhatsApp para confirmar la fecha de tu clase.<button aria-label='Cerrar'>×</button>";
-  av.querySelector("button").onclick = function(){ av.remove(); };
-  document.body.appendChild(av);
+// Próxima fecha libre, junto a los cupos
+var prox = document.querySelector("[data-prox]");
+if (prox && Reserva.activa) Reserva.carga().then(function(ocupadas){
+  var f = Reserva.proxima(ocupadas);
+  if (f) { prox.textContent = "Próxima fecha libre: " + Reserva.texto(f) + "."; prox.hidden = false; }
+}).catch(function(){});
+
+// Volvió sin pagar (con «atrás» o «cancelar»): la fecha que tenía apartada queda libre otra vez
+function soltar(){
+  var id = vuelta.get("reserva") || sessionStorage.getItem("reserva");
+  sessionStorage.removeItem("reserva");
+  if (!id || !RESERVA_API) return Promise.resolve();
+  return fetch(RESERVA_API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({accion:"soltar", reserva:id})}).catch(function(){});
+}
+var vuelta = new URLSearchParams(location.search);
+window.addEventListener("pageshow", function(e){
+  if (!e.persisted) return;
+  if (dlg.open) dlg.close();
+  soltar().then(function(){ Reserva.carga(true).catch(function(){}); });
+});
+if (vuelta.get("pago") !== "ok") {
+  if (vuelta.get("pago") === "no" || sessionStorage.getItem("reserva")) {
+    soltar().then(function(){ if (Reserva.activa) Reserva.carga(true).catch(function(){}); });
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
+}
+
+// Al volver de un pago completado: la clase y la fecha reservadas
+if (vuelta.get("pago") === "ok") {
+  sessionStorage.removeItem("reserva");
+  var pagado = CURSOS.filter(function(c){ return c.id === vuelta.get("curso"); })[0];
+  var dia = /^\d{4}-\d\d-\d\d$/.test(vuelta.get("fecha") || "") ? vuelta.get("fecha") : null;
+  muestra("<div class='rsv listo'><p class='listo-script'>¡Pago recibido!</p><h3>Tu formación está reservada</h3><dl class='listo-datos'>" +
+    (pagado ? "<div><dt>Clase</dt><dd>" + esc(pagado.nombre) + "</dd></div>" : "") +
+    (dia ? "<div><dt>Fecha</dt><dd>" + cap(Reserva.texto(dia, true)) + " · " + Reserva.hora + "</dd></div>" : "") +
+    "<div><dt>Lugar</dt><dd>10350 Pines Blvd, Suite 107 · Pembroke Pines, FL</dd></div></dl>" +
+    "<p class='rsv-ayuda'>Te escribiré por WhatsApp con los detalles de tu clase. 🤎</p>" +
+    "<button class='btn btn--ink listo-ok' type='button'>Entendido</button></div>");
+  dlg.querySelector(".listo-ok").onclick = function(){ dlg.close(); };
   history.replaceState(null, "", location.pathname + location.hash);
 }
 
