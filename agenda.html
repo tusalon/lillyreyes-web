@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121010">
+<title>Mi agenda · Lilly Reyes</title>
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Italiana&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Mismos colores, letras y formas que index.html */
+:root{
+  --noir:#121010;--carbon:#1B1816;--paper:#FBF8F4;--cream:#F4EFE8;--bone:#EAE3D8;--ink:#1C1915;--muted:rgba(28,25,21,.66);
+  --gold:#D9C29A;--gold-d:#9E7E4E;--gold-t:#7E6137;
+  --champ:linear-gradient(100deg,#F4E6CB 0%,#DCC096 45%,#B89262 100%);
+  --muted-l:rgba(244,239,232,.7);--line-d:rgba(28,25,21,.12);
+  --serif:"Playfair Display",Georgia,serif;--script:"Great Vibes",cursive;--caps:"Italiana",Georgia,serif;--sans:"Raleway",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.6 var(--sans);background:var(--paper);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;font-variant-numeric:lining-nums}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 22px}
+
+/* ===== Botones ===== */
+button{font:500 12px/1.2 var(--sans);letter-spacing:2px;text-transform:uppercase;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.champ{border:0;background:var(--champ);color:#2B2013;box-shadow:0 12px 28px -12px rgba(184,146,98,.7)}
+.tinta{background:var(--noir);border-color:var(--noir);color:var(--cream)}
+.oro{border-color:rgba(217,194,154,.6);color:var(--gold)}
+.enlace{border:0;border-radius:0;padding:0;letter-spacing:1.5px;color:var(--gold-t);text-decoration:underline;text-underline-offset:5px}
+button[data-seguro]{background:#8E2F2A;border-color:#8E2F2A;color:#fff;padding:0 22px;border-radius:999px;text-decoration:none}
+@media(hover:hover) and (pointer:fine){button:not(.enlace):hover{filter:brightness(1.12)}}
+
+/* ===== Cabecera ===== */
+header{background:var(--noir)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:12px}
+header img{height:58px;width:auto;display:block}
+header a{display:block}
+
+/* ===== Entrada ===== */
+body.fuera{background:var(--noir);color:var(--cream)}
+body.fuera header,body.fuera footer{display:none}
+#entrar{margin:auto;width:100%;max-width:380px;padding:46px 26px;text-align:center}
+.arco{position:relative;width:176px;margin:0 auto 30px}
+.arco img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:200px 200px 12px 12px}
+.arco::after{content:"";position:absolute;inset:-12px;border:1px solid var(--gold);border-radius:210px 210px 18px 18px;opacity:.65;pointer-events:none}
+#entrar h1{font:500 38px/1.1 var(--serif)}
+#entrar h1 em{color:var(--gold)}
+#entrar .firma{font:400 30px/1.2 var(--script);color:var(--gold);margin:6px 0 24px}
+#entrar label{display:block;font:400 12px var(--caps);letter-spacing:3px;text-transform:uppercase;color:var(--muted-l);margin-bottom:10px}
+#entrar input{text-align:center;background:transparent;color:var(--cream);border:1px solid rgba(217,194,154,.45);border-radius:999px}
+#entrar button{width:100%;margin-top:16px;min-height:52px}
+
+/* ===== Portada de la agenda ===== */
+.portada{background:var(--noir);color:var(--cream);position:relative;padding:18px 0 74px;overflow:hidden}
+.idx{display:flex;align-items:center;gap:14px;font:400 12px var(--caps);letter-spacing:4px;text-transform:uppercase;color:var(--muted-l)}
+.idx::before{content:"";width:46px;height:1px;background:var(--gold);opacity:.7}
+.portada h1{font:500 clamp(34px,6vw,54px)/1.08 var(--serif);margin-top:14px}
+.portada h1 em{color:var(--gold)}
+.portada .firma{font:400 clamp(27px,4vw,36px)/1.2 var(--script);color:var(--gold);margin-top:8px}
+.mes{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:420px;margin-top:30px;list-style:none}
+.mes li{border-top:1px solid var(--gold);padding-top:14px}
+.mes b{font:500 42px/1 var(--serif);background:var(--champ);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mes small{font:italic 400 16px var(--serif);color:var(--muted-l);margin-left:8px}
+.mes span{display:block;font:400 12px var(--caps);letter-spacing:3px;text-transform:uppercase;color:var(--muted-l);margin-top:8px}
+.puntos{display:flex;gap:7px;margin-top:10px}
+.puntos i{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold)}
+.puntos i.si{background:var(--gold)}
+.ola{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(30px,5vw,64px);display:block;fill:var(--paper)}
+
+/* ===== Semanas ===== */
+.semanas{display:grid;gap:0 56px;align-items:start;padding-top:8px;padding-bottom:60px}
+@media(min-width:860px){.semanas{grid-template-columns:1fr 1fr}}
+.nombre-mes{grid-column:1/-1;display:flex;align-items:center;gap:18px;font:italic 400 34px/1.2 var(--serif);margin-top:36px;text-transform:capitalize}
+.nombre-mes::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.6}
+.semana{margin-top:26px}
+h2{font:600 11.5px var(--sans);letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-t);padding-bottom:4px;border-bottom:1px solid var(--line-d)}
+.dia{display:grid;grid-template-columns:66px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line-d)}
+.bola{width:66px;height:66px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:var(--paper);box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px rgba(217,194,154,.2);margin-top:2px}
+.bola span{font:400 11px var(--caps);letter-spacing:2px;text-transform:uppercase}
+.bola b{font:500 24px/1 var(--serif);margin-top:5px}
+.alumna .bola{background:var(--champ);color:#2B2013;box-shadow:0 0 0 1.5px var(--gold-d),0 0 0 6px rgba(217,194,154,.35)}
+.quieto .bola{box-shadow:0 0 0 1px var(--line-d);background:var(--bone);color:var(--muted)}
+.cuerpo{min-width:0;align-self:center}
+.estado{font:600 11px/1.4 var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--gold-t)}
+.quieto .estado{color:var(--muted)}
+.libre-t{font:italic 400 22px/1.2 var(--serif)}
+.quien{font:500 21px/1.3 var(--serif);margin-top:4px;overflow-wrap:anywhere}
+.cuerpo p.dato{font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+.cuerpo p.nota{font:italic 400 15px var(--serif);color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.cuerpo a{color:var(--ink);display:inline-block;min-height:32px;line-height:32px;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.botones{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
+.botones button{font-size:11px;letter-spacing:1.5px}
+.botones button:not(.enlace){min-height:44px;padding:0 18px}
+.botones button[data-seguro]{padding:0 16px}
+
+/* ===== Menú y calendario ===== */
+.menu{position:sticky;top:10px;z-index:5;display:flex;width:max-content;margin:2px auto 0;gap:4px;padding:5px;background:var(--noir);border-radius:999px;box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}
+.menu button{border:0;color:var(--muted-l);min-height:44px;font-size:11px}
+.menu button[aria-pressed=true]{background:var(--champ);color:#2B2013}
+.calendario{display:grid;gap:26px 56px;align-items:start;padding-top:28px;padding-bottom:60px}
+@media(min-width:860px){.calendario{grid-template-columns:1fr 1fr}}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cab button{width:46px;padding:0;border-color:var(--gold);font:400 24px/1 var(--serif);letter-spacing:0}
+.cab button:disabled{opacity:.25;cursor:default}
+.cab p{text-align:center;font:italic 400 30px/1.1 var(--serif)}
+.cab p::first-letter{text-transform:uppercase}
+.cab small{display:block;font:600 11px var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--gold-t);margin-top:6px}
+.rejilla{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 2px;justify-items:center;align-items:center;margin-top:22px}
+.rejilla .sem{width:100%;text-align:center;font:600 11px var(--sans);letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--line-d)}
+.rejilla .sem.si{color:var(--gold-t);border-bottom:2px solid var(--gold)}
+.rejilla .nada{height:44px;line-height:44px;font-size:14px;color:rgba(28,25,21,.55)}
+.rejilla button{position:relative;width:44px;height:44px;min-height:44px;padding:0;border:0;font:500 17px/1 var(--serif);letter-spacing:0;font-variant-numeric:lining-nums}
+.c-libre{background:#fff;box-shadow:inset 0 0 0 1.5px var(--gold-d)}
+.rejilla button.c-alumna{background:var(--champ);color:#2B2013;box-shadow:0 0 0 3px rgba(217,194,154,.35)}
+.rejilla button.c-ocupada{background:var(--bone);color:var(--muted)}
+.rejilla button.c-cerrado{background:var(--noir);color:var(--cream);text-decoration:line-through}
+.rejilla button.c-pasado{color:rgba(28,25,21,.5)}
+.rejilla button.es-hoy::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+.rejilla button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
+.leyenda{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;list-style:none;margin-top:24px;font-size:13px;color:var(--muted)}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.pista{font:italic 400 19px var(--serif);color:var(--muted);text-align:center;padding:26px 10px;border-top:1px solid var(--gold)}
+.detalle h2{font:500 24px/1.3 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink);border-bottom-color:var(--gold)}
+.detalle .dia{border-bottom:0}
+h1,.mes b,.bola b,.detalle h2,.cab p{font-variant-numeric:lining-nums}
+
+/* ===== Formulario ===== */
+input,select{font:400 16px var(--sans);width:100%;min-height:50px;border:1px solid rgba(28,25,21,.28);border-radius:14px;padding:0 16px;background:#fff;color:var(--ink)}
+.cuerpo label{display:block;font:600 11px var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.cuerpo label input,.cuerpo label select{margin-top:7px;text-transform:none;letter-spacing:0}
+
+/* ===== Avisos y pie ===== */
+#error{position:fixed;left:16px;right:16px;bottom:16px;z-index:9;max-width:520px;margin:0 auto;background:var(--noir);color:#fff;border:1px solid var(--gold);border-radius:16px;padding:14px 18px;text-align:center;box-shadow:0 18px 40px -12px rgba(0,0,0,.55)}
+.cargando{text-align:center;padding:80px 20px;font:italic 400 20px var(--serif);color:var(--muted)}
+#agenda{flex:1}
+footer{background:var(--noir);color:rgba(244,239,232,.55);text-align:center;padding:36px 20px;font-size:13px}
+footer strong{display:block;font:400 32px/1.2 var(--script);color:var(--cream);margin-bottom:6px}
+footer a{color:rgba(244,239,232,.8);text-decoration:none;display:inline-block;min-height:32px;line-height:32px}
+</style>
+</head>
+<body class="fuera">
+<header>
+  <div class="wrap">
+    <a href="./" aria-label="Ir a la web"><img src="img/logo.png" alt="Lilly Reyes Nails &amp; Academy" width="158" height="58"></a>
+    <button class="oro" id="salir" type="button" hidden>Salir</button>
+  </div>
+</header>
+
+<form id="entrar">
+  <div class="arco"><img src="img/lilly.jpg" alt="Lilly Reyes" width="176" height="235"></div>
+  <h1>Mi <em>agenda</em></h1>
+  <p class="firma">Lilly Reyes</p>
+  <label for="clave">Tu clave</label>
+  <input id="clave" type="password" autocomplete="current-password" required>
+  <button class="champ" type="submit">Entrar</button>
+</form>
+
+<main id="agenda" aria-live="polite"></main>
+<p id="error" role="alert" hidden></p>
+
+<footer>
+  <strong>Lilly Reyes</strong>
+  Desarrollada por <a href="https://lragencyweb.com" target="_blank" rel="noopener">LR Agency · lragencyweb.com</a>
+</footer>
+
+<script src="cursos.js"></script>
+<script>
+var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+var SEMANAS = 10; // cuántas semanas enseña la lista
+var vista = localStorage.getItem("agendaVista") || "calendario", visto = "", elegido = ""; // visto: mes del calendario; elegido: día tocado
+var NOMBRES = {libre:"libre", alumna:"con alumna", ocupada:"semana ocupada", cerrado:"cerrado", pasado:"ya pasó"};
+var clave = localStorage.getItem("agenda") || "", datos = null;
+var $ = function(id){ return document.getElementById(id); };
+function esc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
+function d(f){ var p = f.split("-"); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2])); }
+function suma(f, n){ var x = d(f); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+function lunes(f){ return suma(f, -((d(f).getUTCDay() + 6) % 7)); }
+function num(f){ return d(f).getUTCDate(); }
+function mes(f){ return MESES[d(f).getUTCMonth()]; }
+function error(t){ $("error").textContent = t || ""; $("error").hidden = !t; }
+
+function dentro(si){
+  document.body.classList.toggle("fuera", !si);
+  $("entrar").hidden = si;
+  $("salir").hidden = !si;
+}
+function pide(cuerpo){
+  error("");
+  return fetch(PAGO_API, {method:"POST", headers:{"Content-Type":"application/json", "x-clave":clave}, body:JSON.stringify(cuerpo)})
+    .then(function(r){ return r.json().then(function(j){ if (!r.ok) { var e = new Error(j.error); e.estado = r.status; throw e; } return j; }); })
+    .then(function(j){ datos = j; localStorage.setItem("agenda", clave); dentro(true); pinta(); })
+    .catch(function(e){
+      if (e.estado === 401) salir();
+      else if (!datos) { $("agenda").innerHTML = ""; dentro(false); }
+      error(e.estado ? e.message : "No pude conectar. Revisa tu internet e inténtalo de nuevo.");
+    });
+}
+function salir(){ clave = ""; datos = null; visto = ""; elegido = ""; localStorage.removeItem("agenda"); $("agenda").innerHTML = ""; dentro(false); $("clave").value = ""; }
+
+function mira(f){
+  var filas = datos.reservas.filter(function(r){ return lunes(r.fecha) === lunes(f); });
+  var propia = filas.filter(function(r){ return r.fecha === f; });
+  var alumna = propia.filter(function(r){ return r.tipo !== "cerrado"; })[0];
+  var cerrado = propia.filter(function(r){ return r.tipo === "cerrado"; })[0];
+  var otra = filas.some(function(r){ return r.tipo !== "cerrado" && r.fecha !== f; });
+  return {alumna:alumna, cerrado:cerrado, estado: alumna ? "alumna" : cerrado ? "cerrado" : f < datos.hoy ? "pasado" : otra ? "ocupada" : "libre"};
+}
+function alumnasDel(m){ return datos.reservas.filter(function(r){ return r.tipo !== "cerrado" && r.fecha.slice(0, 7) === m; }).length; }
+function mesMas(m, n){ var x = d(m + "-01"); x.setUTCMonth(x.getUTCMonth() + n); return x.toISOString().slice(0, 7); }
+
+function dia(f, nombre){
+  var v = mira(f), alumna = v.alumna, cerrado = v.cerrado, pasado = f < datos.hoy;
+  var tipo = "quieto", h;
+  function quieto(texto){ return "<p class='estado'>" + texto + "</p>"; }
+  if (alumna) {
+    tipo = "alumna";
+    var pagando = alumna.estado === "apartada";
+    h = "<p class='estado'>" + (pagando ? "Pagando ahora" : alumna.tipo === "web" ? "Pagada en la web" : "Anotada por ti") + "</p>" +
+      (alumna.nombre ? "<p class='quien'>" + esc(alumna.nombre) + "</p>" : "") +
+      (alumna.curso ? "<p class='dato'>" + esc(alumna.curso) + "</p>" : "") +
+      (alumna.telefono ? "<p class='dato'><a href='tel:" + esc(alumna.telefono.replace(/[^\d+]/g, "")) + "'>" + esc(alumna.telefono) + "</a></p>" : "") +
+      (alumna.correo ? "<p class='dato'><a href='mailto:" + esc(alumna.correo) + "'>" + esc(alumna.correo) + "</a></p>" : "") +
+      (alumna.nota ? "<p class='nota'>" + esc(alumna.nota) + "</p>" : "") +
+      (pasado ? "" : "<div class='botones'><button type='button' class='enlace' data-liberar='" + alumna.id + "'>Liberar la semana</button></div>");
+  } else if (cerrado) {
+    h = quieto("Cerrado") + (pasado ? "" : "<div class='botones'><button type='button' class='enlace' data-liberar='" + cerrado.id + "'>Abrir este día</button></div>");
+  } else if (pasado) {
+    h = quieto("Ya pasó");
+  } else if (v.estado === "ocupada") {
+    h = quieto("Semana ocupada");
+  } else {
+    tipo = "libre";
+    h = "<p class='libre-t'>Libre</p><div class='botones'><button type='button' class='tinta' data-anotar='" + f + "'>Anotar alumna</button><button type='button' class='enlace' data-cerrar='" + f + "'>Cerrar día</button></div>";
+  }
+  return "<div class='dia " + tipo + "' data-f='" + f + "'><div class='bola'><span>" + nombre + "</span><b>" + num(f) + "</b></div><div class='cuerpo'>" + h + "</div></div>";
+}
+
+function lista(){
+  var h = "<div class='wrap semanas'>", l = lunes(datos.hoy), anterior = "";
+  for (var i = 0; i < SEMANAS; i++, l = suma(l, 7)) {
+    var martes = suma(l, 1);
+    if (mes(l) !== anterior) { anterior = mes(l); h += "<p class='nombre-mes'>" + anterior + "</p>"; }
+    h += "<section class='semana'><h2>Semana del " + num(l) + (mes(l) === mes(martes) ? "" : " de " + mes(l)) + " al " + num(martes) + " de " + mes(martes) + "</h2>" +
+      dia(l, "Lun") + dia(martes, "Mar") + "</section>";
+  }
+  return h + "</div>";
+}
+
+function calendario(){
+  var hoyMes = datos.hoy.slice(0, 7), tope = mesMas(hoyMes, 11);
+  if (!visto) visto = hoyMes;
+  var primero = visto + "-01", nombreMes = mes(primero);
+  var huecos = (d(primero).getUTCDay() + 6) % 7, total = num(suma(mesMas(visto, 1) + "-01", -1));
+  var h = "<div class='wrap calendario'><div><div class='cab'>" +
+    "<button type='button' data-mes='-1' aria-label='Mes anterior'" + (visto <= hoyMes ? " disabled" : "") + ">&lsaquo;</button>" +
+    "<p aria-live='polite'>" + nombreMes + " " + visto.slice(0, 4) + "<small>" + alumnasDel(visto) + " de 4 alumnas</small></p>" +
+    "<button type='button' data-mes='1' aria-label='Mes siguiente'" + (visto >= tope ? " disabled" : "") + ">&rsaquo;</button></div><div class='rejilla'>" +
+    ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].map(function(s, i){ return "<span class='sem" + (i < 2 ? " si" : "") + "'>" + s + "</span>"; }).join("");
+  for (var k = 0; k < huecos; k++) h += "<span></span>";
+  for (var n = 1; n <= total; n++) {
+    var f = visto + "-" + (n < 10 ? "0" : "") + n, semana = d(f).getUTCDay();
+    if (semana !== 1 && semana !== 2) { h += "<span class='nada'>" + n + "</span>"; continue; }
+    var e = mira(f).estado;
+    h += "<button type='button' class='c-" + e + (f === datos.hoy ? " es-hoy" : "") + "' data-dia='" + f + "' aria-pressed='" + (f === elegido) +
+      "' aria-label='" + (semana === 1 ? "Lunes " : "Martes ") + n + " de " + nombreMes + ": " + NOMBRES[e] + "'>" + n + "</button>";
+  }
+  h += "</div><ul class='leyenda'><li><i class='c-libre'></i>Libre</li><li><i style='background:var(--champ)'></i>Alumna</li><li><i style='background:var(--bone)'></i>Semana ocupada</li><li><i style='background:var(--noir)'></i>Cerrado</li></ul></div><div class='detalle'>";
+  if (elegido.slice(0, 7) === visto) {
+    var lun = d(elegido).getUTCDay() === 1;
+    h += "<h2>" + (lun ? "Lunes " : "Martes ") + num(elegido) + " de " + nombreMes + "</h2>" + dia(elegido, lun ? "Lun" : "Mar");
+  } else {
+    h += "<p class='pista'>Toca un lunes o un martes para ver quién viene, anotar o cerrar.</p>";
+  }
+  return h + "</div></div>";
+}
+
+function pinta(){
+  var meses = [datos.hoy.slice(0, 7), mesMas(datos.hoy.slice(0, 7), 1)];
+  var h = "<div class='portada'><div class='wrap'><p class='idx'>Mi agenda</p><h1>Tus próximas <em>semanas</em></h1><p class='firma'>lunes y martes · una alumna por semana</p><ul class='mes'>" +
+    meses.map(function(m){
+      var n = alumnasDel(m), puntos = "";
+      for (var k = 0; k < 4; k++) puntos += "<i" + (k < n ? " class='si'" : "") + "></i>";
+      return "<li><b>" + n + "</b><small>de 4</small><span>" + MESES[+m.slice(5) - 1] + "</span><div class='puntos' aria-hidden='true'>" + puntos + "</div></li>";
+    }).join("") +
+    "</ul></div><svg class='ola' viewBox='0 0 1440 64' preserveAspectRatio='none' aria-hidden='true'><path d='M0 64V36C240 4 480 0 720 22s480 30 720-8v50Z'/></svg></div>" +
+    "<div class='menu' role='group' aria-label='Cómo ver la agenda'>" +
+    [["calendario","Calendario"],["lista","Lista"]].map(function(v){ return "<button type='button' data-vista='" + v[0] + "' aria-pressed='" + (vista === v[0]) + "'>" + v[1] + "</button>"; }).join("") + "</div>";
+  $("agenda").innerHTML = h + (vista === "lista" ? lista() : calendario());
+}
+
+// Vuelve a pintar sin perder el foco del botón que se tocó
+function repinta(selector){
+  pinta();
+  var b = $("agenda").querySelector(selector);
+  if (b && !b.disabled) b.focus({preventScroll:true});
+}
+
+$("entrar").onsubmit = function(e){
+  e.preventDefault();
+  var b = e.target.querySelector("button");
+  b.disabled = true; b.textContent = "Entrando…";
+  clave = $("clave").value;
+  pide({accion:"agenda"}).then(function(){ b.disabled = false; b.textContent = "Entrar"; });
+};
+$("salir").onclick = function(){ salir(); error(""); };
+$("agenda").onclick = function(e){
+  var b = e.target.closest("button");
+  if (!b) return;
+  var x = b.dataset;
+  if (x.vista) { vista = x.vista; localStorage.setItem("agendaVista", vista); repinta("[data-vista='" + vista + "']"); }
+  if (x.mes) { visto = mesMas(visto, +x.mes); repinta("[data-mes='" + x.mes + "']"); }
+  if (x.dia) { elegido = x.dia; repinta("[data-dia='" + elegido + "']"); $("agenda").querySelector(".detalle").scrollIntoView({block:"nearest"}); }
+  // Cerrar y liberar piden un segundo toque, para que no pase sin querer
+  if (x.cerrar || x.liberar) {
+    if (!x.seguro) { x.seguro = "1"; b.textContent = "¿Seguro? Toca otra vez"; return; }
+    b.disabled = true;
+    pide(x.cerrar ? {accion:"cerrar", fecha:x.cerrar} : {accion:"liberar", id:x.liberar});
+  }
+  if (x.anotar) {
+    var cuerpo = b.closest(".cuerpo");
+    cuerpo.innerHTML = "<form data-fecha='" + x.anotar + "'><p class='estado'>Anotar alumna</p>" +
+      "<label>Nombre de la alumna<input name='nombre' required maxlength='80'></label>" +
+      "<label>Teléfono (opcional)<input name='telefono' type='tel' maxlength='30'></label>" +
+      "<label>Clase<select name='curso'><option value=''>Sin indicar</option>" + CURSOS.map(function(c){ return "<option value='" + c.id + "'>" + esc(c.nombre) + "</option>"; }).join("") + "</select></label>" +
+      "<label>Nota (opcional)<input name='nota' maxlength='200' placeholder='Pagó por Zelle'></label>" +
+      "<div class='botones'><button class='champ' type='submit'>Guardar</button><button type='button' class='enlace' data-no='1'>Cancelar</button></div></form>";
+    cuerpo.querySelector("input").focus();
+  }
+  if (x.no) pinta();
+};
+$("agenda").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = e.target;
+  f.querySelector("[type=submit]").disabled = true;
+  pide({accion:"anotar", fecha:f.dataset.fecha, nombre:f.elements.nombre.value, telefono:f.elements.telefono.value, curso:f.elements.curso.value, nota:f.elements.nota.value})
+    .then(function(){ var s = f.querySelector("[type=submit]"); if (s) s.disabled = false; });
+});
+if (clave) { dentro(true); $("agenda").innerHTML = "<p class='cargando'>Abriendo tu agenda…</p>"; pide({accion:"agenda"}); }
+</script>
+</body>
+</html>
